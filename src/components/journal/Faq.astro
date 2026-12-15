@@ -1,0 +1,18 @@
+---
+// Accordion of questions. `a` allows HTML.
+interface Props {
+  title?: string;
+  items: { q: string; a: string }[];
+}
+const { title = 'Häufig gestellte Fragen', items } = Astro.props;
+---
+
+<section class="faq">
+  <h2>{title}</h2>
+  {items.map((it, i) => (
+    <details open={i === 0}>
+      <summary>{it.q}</summary>
+      <div class="faq__a" set:html={it.a} />
+    </details>
+  ))}
+</section>

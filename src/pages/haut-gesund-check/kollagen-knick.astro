@@ -1,0 +1,263 @@
+---
+// Advertorial: Der Menopausen-Kollagen-Knick (Derma Renew Komplex).
+// Built on the journal template (journal-vorlage.astro). No rating box, no comments.
+import JournalLayout from '../../layouts/JournalLayout.astro';
+import Kopf from '../../components/journal/Kopf.astro';
+import Bild from '../../components/journal/Bild.astro';
+import Cta from '../../components/journal/Cta.astro';
+import Angebot from '../../components/journal/Angebot.astro';
+import Infobox from '../../components/journal/Infobox.astro';
+import Fakten from '../../components/journal/Fakten.astro';
+import Zeitstrahl from '../../components/journal/Zeitstrahl.astro';
+import Zitat from '../../components/journal/Zitat.astro';
+import Faq from '../../components/journal/Faq.astro';
+
+// ---------- EINSTELLUNGEN ----------
+const title =
+  'Der Menopausen-Kollagen-Knick: Warum Frauen ab 45 in nur 5 Jahren fast ein Drittel ihrer Hautstruktur verlieren (und warum teure Cremes daran scheitern)';
+const description =
+  'Ab der Perimenopause verliert die Haut in wenigen Jahren bis zu 30 % ihres Kollagens. Warum Cremes die Hautbarriere nicht überwinden und was von innen hilft.';
+const ctaUrl = '/haut-gesund-check/derma-renew';
+
+const disclaimer = [
+  'WERBUNG: Dieser Beitrag ist eine Anzeige für Derma Renew Komplex.',
+  'Nahrungsergänzungsmittel sind kein Ersatz für eine abwechslungsreiche und ausgewogene Ernährung und eine gesunde Lebensweise. Die angegebene empfohlene tägliche Verzehrmenge darf nicht überschritten werden. Außerhalb der Reichweite von kleinen Kindern lagern.',
+  'Die Inhalte dieser Seite dienen ausschließlich der allgemeinen Information und ersetzen keine ärztliche Beratung, Diagnose oder Behandlung. Individuelle Ergebnisse können abweichen.',
+];
+
+const timeline = [
+  {
+    label: 'Woche 1–4',
+    title: 'Feuchtigkeit stabilisiert sich',
+    text: 'Der Feuchtigkeitsgehalt der Haut stabilisiert sich von innen. <strong>Spannungsgefühle nach dem Waschen lassen nach.</strong> Die Haut wirkt frischer und weniger fahl.',
+  },
+  {
+    label: 'Woche 5–8',
+    title: 'Elastizität nimmt zu',
+    text: 'Die hauteigene Elastizität nimmt spürbar zu. <strong>Das Make-up setzt sich tagsüber nicht mehr so tief in Trockenheitsfältchen ab.</strong>',
+  },
+  {
+    label: 'Woche 9–12',
+    title: 'Das Fundament steht',
+    text: 'Die Dichte der Lederhaut nimmt messbar zu. <strong>Die Konturen an Wangen und Kinnpartie wirken gestrafft, Faltentiefen verringern sich sichtbar.</strong> Ein willkommener Nebeneffekt: Auch die Haarwurzeln, die im selben Kollagengerüst der Kopfhaut sitzen, gewinnen an Stabilität.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Warum Kapseln und kein Pulver?',
+    a: '<p>Pulver müssen oft mit künstlichen Aromen, Süßstoffen oder Säuerungsmitteln versetzt werden, um den typischen Eigengeschmack zu überdecken. Zudem oxidieren geöffnete Pulverdosen bei jedem Kontakt mit Raumluft. <strong>Die magensaftstabilen Kapseln von Derma Renew Komplex schützen die bioaktiven Peptide bis zur optimalen Resorption im Dünndarm</strong> und sind geschmacksneutral und exakt dosiert.</p>',
+  },
+  {
+    q: 'Kann ich Derma Renew Komplex mit meiner normalen Hautpflege kombinieren?',
+    a: '<p><strong>Ja, absolut.</strong> Eine feuchtigkeitsspendende Tagespflege mit Sonnenschutz (mindestens LSF 30) ist für den äußeren UV-Schutz unverzichtbar. Derma Renew Komplex kümmert sich um den strukturellen Wiederaufbau des Kollagengerüsts in der Tiefe.</p>',
+  },
+  {
+    q: 'Wie lange sollte ich das Produkt einnehmen?',
+    a: '<p>Da der hormonelle Östrogenabfall in und nach der Menopause ein dauerhafter biologischer Zustand ist, <strong>empfiehlt sich nach der anfänglichen 12-Wochen-Aufbauphase eine kontinuierliche Einnahme</strong>, um das regenerierte Kollagenniveau langfristig zu schützen.</p>',
+  },
+];
+// ---------- ENDE EINSTELLUNGEN ----------
+---
+
+<JournalLayout
+  title={title}
+  description={description}
+  masthead="Der Bericht"
+  trending="🇩🇪 Beliebt in Deutschland"
+  breadcrumb="Hautgesundheit & Dermatologie › Zellbiologie & Hautalterung ab 40"
+  ctaUrl={ctaUrl}
+  stickyCta="JETZT VERFÜGBARKEIT PRÜFEN"
+  sidebar={{
+    headline: 'Kollagen von innen für Frauen ab 40',
+    image: '/images/dermarenew-pal.webp',
+    imageAlt: 'Derma Renew Komplex Kapseln',
+    cta: 'Bis zu 40 % sparen',
+  }}
+  disclaimer={disclaimer}
+  ogImage="/images/advertorial-v3/frau-vor-spiegel.webp"
+>
+  <Kopf
+    headline={title}
+    sub='Tausende Frauen kennen diesen Schockmoment im Badezimmerspiegel: Fast über Nacht wirkt das Gesicht müde, die Wangenpartie verliert an Halt. <span class="y">Dermatologen bestätigen jetzt: Es ist keine Einbildung.</span> Doch der Grund liegt nicht am Alter selbst, sondern an <span class="r">einem biologischen Sturz, über den kaum jemand spricht.</span>'
+    author="Dr. rer. nat. M. Bergmann"
+    date="today"
+  >
+    <Bild src="/images/advertorial-v3/frau-vor-spiegel.webp" alt="Frau um die 50 betrachtet ihr Gesicht im Badezimmerspiegel" />
+  </Kopf>
+
+  <!-- ARTIKEL START -->
+  <p class="lead">Haben Sie in den letzten Monaten manchmal in den Rückspiegel Ihres Autos geschaut und sich kurz erschrocken?</p>
+
+  <p>Im schonungslosen Tageslicht wirkt die Haut plötzlich verändert. <strong>Dünner. Trockener.</strong> Die Foundation, die mit 38 noch perfekt saß, setzt sich nach zwei Stunden in Linien ab, von denen Sie vor einem Jahr noch gar nicht wussten, dass sie existieren.</p>
+
+  <p>Die meisten Frauen um die 45 oder 50 glauben in diesem Moment, sie hätten einfach die falsche Pflegecreme im Schrank. Oder sie hätten in den letzten Jahren zu viel Stress gehabt.</p>
+
+  <p>Sie gehen in die Parfümerie oder Apotheke. Sie kaufen Seren mit Hyaluronsäure, reichhaltige Nachtcremes und <strong>Tiegel für 80, 120 oder 180 Euro.</strong></p>
+
+  <Bild src="/images/advertorial-v3/volle-pflegeschublade.webp" alt="Schublade voller Cremes und Seren" caption="Die volle Pflegeschublade: Viele Frauen haben über die Jahre Hunderte Euro in Cremes investiert." />
+
+  <p><strong>Das Ergebnis nach sechs Wochen?</strong></p>
+
+  <p>Die Haut fühlt sich an der Oberfläche für eine halbe Stunde feucht an. <strong>Doch das Gewebe bleibt schlaff.</strong> Die Konturen an Kiefer und Wangen erholen sich nicht. Und das frustrierende Gefühl bleibt: <em>Warum altert mein Gesicht plötzlich im Zeitraffer?</em></p>
+
+  <Infobox tone="yellow" title="Die Antwort aus der Zellbiologie">
+    <p><strong>Frauen ab der Perimenopause altern nicht langsam. Sie laufen auf eine biologische Klippe zu.</strong></p>
+  </Infobox>
+
+  <h2 id="sticky-trigger">Der 30-Prozent-Sturz: Was zwischen 45 und 55 tatsächlich im Gewebe passiert</h2>
+
+  <p>Viele Jahre lang erzählte die Kosmetikindustrie das gleiche Märchen: Die Haut verliere ab dem 25. Lebensjahr ganz gleichmäßig etwa 1 Prozent ihres Kollagens pro Jahr. Eine sanfte, stetige Kurve.</p>
+
+  <p><strong>Klinische Untersuchungen zeigen jedoch ein völlig anderes Bild.</strong></p>
+
+  <p>Wenn Frauen in die Perimenopause und die Wechseljahre kommen, geschieht etwas Dramatisches mit dem Östrogenspiegel. Östrogen ist im weiblichen Körper nicht bloß ein Fruchtbarkeitshormon. <strong>Es ist der wichtigste biologische Signalgeber für die sogenannten Fibroblasten.</strong> Das sind die Zellen in der tiefen Lederhaut (Dermis), die ununterbrochen frisches Kollagen und körpereigene Hyaluronsäure weben.</p>
+
+  <p><strong>Fällt das Östrogen ab, bricht dieses Signal zusammen.</strong></p>
+
+  <p>Die Folge ist kein langsamer Rückgang mehr, sondern ein struktureller Kollaps:</p>
+
+  <Fakten
+    items={[
+      { value: 'bis 30 %', label: 'weniger Kollagen' },
+      { value: '5 Jahre', label: 'ab Beginn der Menopause' },
+      { value: '45–55', label: 'die kritischen Jahre für die Haut' },
+    ]}
+  />
+
+  <p><mark><strong>In den ersten fünf Jahren der Menopause verliert die Haut bis zu 30 Prozent ihres gesamten Kollagengerüsts.</strong></mark> Dreißig Prozent. In nur sechzig Monaten.</p>
+
+  <p>Das erklärt, warum so viele Frauen zwischen 45 und 55 schwören, ihre Haut hätte sich buchstäblich innerhalb eines einzigen Jahres verändert. <strong>Die Stützpfeiler unter der Haut lösen sich auf.</strong> Das Bindegewebe verliert seine Dichte. Die Dermis wird hauchdünn wie Pergamentpapier.</p>
+
+  <h2>Die 500-Dalton-Hürde: Die bittere Wahrheit über teure Anti-Aging-Cremes</h2>
+
+  <p>Jetzt stellt sich die entscheidende Frage: Wenn das Problem so klar erforscht ist, <strong>warum helfen dann selbst die teuersten Kollagen-Cremes und Seren nicht?</strong></p>
+
+  <p>Die Erklärung liegt in einem simplen physikalischen Gesetz der Dermatologie: der sogenannten <strong>500-Dalton-Regel</strong>.</p>
+
+  <p>Die menschliche Haut ist kein Schwamm, der alles aufsaugt. Sie ist eine hochwirksame Schutzbarriere, deren einzige Aufgabe darin besteht, Fremdstoffe und Moleküle von außen abzuwehren.</p>
+
+  <Fakten
+    items={[
+      { value: '500 Da', label: 'lässt die oberste Hautschicht maximal durch' },
+      { value: '300.000 Da', label: 'wiegt ein typisches Kollagenmolekül in einer Creme' },
+      { value: '600 ×', label: 'zu groß für die Hautbarriere' },
+    ]}
+  />
+
+  <Infobox tone="red" title="Das bedeutet">
+    <p><strong>Das Kollagen in einer Creme ist rund 600-mal zu groß, um die Hautbarriere zu durchdringen.</strong> Es kann physikalisch unmöglich dorthin gelangen, wo die Falten entstehen: in die tiefe Dermis.</p>
+  </Infobox>
+
+  <p>Jede Kollagencreme, die Sie jemals aufgetragen haben, bleibt auf den abgestorbenen Hornzellen der Oberfläche kleben. Sie trocknet ein, bildet einen oberflächlichen Film und <strong>wird beim nächsten Duschen einfach in den Abfluss gespült.</strong></p>
+
+  <p class="big">Wer versucht, einen hormonell bedingten Kollagenverlust von 30 Prozent mit einer Gesichtscreme zu stoppen, versucht, ein einstürzendes Haus mit einer neuen Schicht Wandfarbe zu reparieren.</p>
+
+  <h2>Die dermatologische Wende: Warum hydrolysierte Signal-Peptide das Spiel verändern</h2>
+
+  <p>Wenn der Weg von außen versperrt ist, bleibt nur ein einziger biologisch wirksamer Pfad: <strong>der Weg von innen über die Blutbahn.</strong></p>
+
+  <p>Jahrelang gab es unter Medizinern jedoch Skepsis: <em>Werden Kollagenpeptide im Magen nicht einfach durch die Magensäure in wertlose Aminosäuren zersetzt?</em></p>
+
+  <p>Eine klinische Übersichtsarbeit aus dem Jahr 2026 sowie placebo-kontrollierte Studien aus 2024 widerlegten diesen Zweifel.</p>
+
+  <p>Forscher wiesen nach, dass <strong>speziell enzymatisch gespaltene Kollagenpeptide aus mariner Herkunft (Fischkollagen) intakt die Magen-Darm-Passage überstehen.</strong> Bestimmte winzige Peptid-Ketten, insbesondere <strong>Prolyl-Hydroxyprolin (Pro-Hyp)</strong> und <strong>Hydroxyprolyl-Glycin (Hyp-Gly)</strong>, gelangen unbeschadet ins Blut.</p>
+
+  <p>Und dort geschieht etwas Faszinierendes: Diese Peptide dienen nicht bloß als Füllmaterial. <strong>Sie docken an den Rezeptoren der träge gewordenen Fibroblasten in der Lederhaut an</strong> und wirken wie ein biologisches Wecksignal. Sie signalisieren der Zelle: <em>Achtung, das Gewebe reparieren!</em></p>
+
+  <p><mark>Die Fibroblasten fahren ihre eigene Produktion wieder hoch.</mark> Sie beginnen erneut, frische Kollagenfasern und körpereigene Hyaluronsäure tief im Gewebe zu verankern.</p>
+
+  <h2>Warum 90 Prozent der normalen Kollagenpulver trotzdem versagen</h2>
+
+  <p>Doch Vorsicht: Wer jetzt in die nächste Drogerie rennt und ein beliebiges Kollagenpulver kauft, erlebt oft die nächste Enttäuschung.</p>
+
+  <p>Um den menopausalen Kollagen-Sturz wirklich zu bremsen, <strong>müssen drei Bedingungen erfüllt sein, die fast alle Standardprodukte ignorieren:</strong></p>
+
+  <ol class="nums">
+    <li>
+      <strong>Marine Peptide statt billigem Rinderkollagen</strong>
+      Die meisten Pulver basieren auf Abfallstoffen aus der Rinderverarbeitung. Rinderkollagen hat jedoch größere Moleküle und ein Aminosäurenprofil, das nicht optimal zur menschlichen Haut passt. <b>Marines Kollagen aus Kaltwasserfischen hat eine deutlich niedrigere Molekülmasse und eine signifikant höhere Bioverfügbarkeit</b> für humanes Typ-I-Kollagen.
+    </li>
+    <li>
+      <strong>Der unersetzliche Enzym-Katalysator: Vitamin C</strong>
+      Kollagen ohne Vitamin C einzunehmen ist wie der Versuch, ein Dach mit Balken, aber ohne Nägel zu bauen. <b>Der Körper benötigt zwingend Vitamin C als Cofaktor</b> für die Enzyme Prolyl- und Lysylhydroxylase. Fehlt dieses Vitamin im gleichen Moment, kann der Körper die Peptide nicht zu stabilen Fasern vernetzen.
+    </li>
+    <li>
+      <strong>Synergie mit Hyaluronsäure und Zell-Nährstoffen</strong>
+      Kollagenfasern bilden das Stützgerüst. Doch dieses Gerüst sackt in sich zusammen, wenn nicht gleichzeitig Hyaluronsäure dazwischengelagert wird, <b>die das 1000-fache ihres Eigengewichts an Wasser bindet.</b> Dazu werden Schwefelverbindungen (MSM) und B-Vitamine für die Zellteilung benötigt.
+    </li>
+  </ol>
+
+  <p>Genau an dieser Schnittstelle setzt eine deutsche Spezialentwicklung an, die in den letzten Monaten unter Dermatologen und Heilpraktikern für Aufsehen gesorgt hat.</p>
+
+  <h2>Die Lösung aus der Zellforschung: Derma Renew Komplex</h2>
+
+  <p>Um diesen biologischen Teufelskreis aus Hormonabfall und Kollagenverlust bei Frauen ab 40 gezielt zu durchbrechen, wurde <strong>Derma Renew Komplex</strong> entwickelt.</p>
+
+  <Bild src="/images/derma-pl.webp" alt="Derma Renew Komplex Kapseldose mit Inhaltsstoffen" />
+
+  <p>Statt minderwertiger Massen-Pulver oder nutzloser Oberflächencremes kombiniert Derma Renew Komplex <strong>ein hochkonzentriertes Wirksystem in Kapselform:</strong></p>
+
+  <ul class="checks">
+    <li><strong>Bioaktive Meereskollagen-Peptide:</strong> Schonend enzymatisch hydrolysiert für maximale Bioverfügbarkeit und gezielte Signalwirkung auf humane Fibroblasten.</li>
+    <li><strong>Tiefenwirksame Hyaluronsäure:</strong> Unterstützt die Feuchtigkeitsspeicherung direkt im Bindegewebe, statt nur auf der Hornschicht zu verdunsten.</li>
+    <li><strong>MSM (Methylsulfonylmethan):</strong> Ein natürlicher organischer Schwefelbaustein, der für die Festigkeit und Quervernetzung der Kollagenstränge entscheidend ist.</li>
+    <li><strong>Der 7-fache Vitamin- und Mikronährstoff-Komplex:</strong> Inklusive hochdosiertem Vitamin C, Biotin, Zink und B-Vitaminen, damit die enzymatische Synthese in der Zelle ohne Engpass anläuft.</li>
+    <li><strong>Zwei Kapseln täglich:</strong> Keine klebrigen Shakes mit Fischgeschmack, keine chemischen Zusatzstoffe, keine Zuckerzusätze.</li>
+  </ul>
+
+  <Cta href={ctaUrl} text="Derma Renew Komplex ansehen →" />
+
+  <h2>Die 12-Wochen-Regel: Warum Geduld der größte Schönheitsfaktor ist</h2>
+
+  <p>Wenn Sie nach einem Wundermittel suchen, das tiefe Stirnfalten über Nacht wie ein Photoshop-Filter wegbügelt, müssen wir Sie enttäuschen. Solche Versprechen gibt es nur in der Scheinwelt unseriöser Werbeanzeigen. <strong>Echte Biologie gehorcht physiologischen Gesetzen.</strong></p>
+
+  <p>Die Fibroblasten in der Dermis arbeiten in einem Erneuerungszyklus von etwa <strong>90 Tagen (12 Wochen)</strong>. Das ist der Grund, warum viele Frauen Nahrungsergänzungen nach drei Wochen frustriert absetzen: <mark>Sie hören genau in dem Moment auf, in dem die Zellen im Inneren gerade ihre Arbeit aufgenommen haben.</mark></p>
+
+  <Bild src="/images/advertorial-v3/zwei-kapseln-routine.webp" alt="Zwei Kapseln in der Hand neben einem Glas Wasser" />
+
+  <p>In klinischen Untersuchungen mit bioaktiven Peptiden zeigte sich eine klare Chronologie:</p>
+
+  <Zeitstrahl steps={timeline} />
+
+  <h2>Erfahrungsberichte aus der Praxis</h2>
+
+  <Zitat name="Sabine M." meta="52 Jahre, aus Hamburg">
+    „Ich bin 52 und war kurz davor, mir Hyaluron in die Wangen spritzen zu lassen. Meine Haut sah einfach nur noch müde und papierartig aus, egal welche 90-Euro-Creme ich benutzt habe. <strong>Nach etwa 7 Wochen mit Derma Renew Komplex passierte etwas Erstaunliches: Meine Kollegin fragte mich nach dem Urlaub, ob ich etwas an den Augen hätte machen lassen.</strong> Meine Haut hat wieder diese dichte, pralle Griffigkeit, die ich seit fünf Jahren vermisst habe. Ich bleibe definitiv dabei.“
+  </Zitat>
+
+  <Zitat name="Andrea K." meta="49 Jahre, aus Nürnberg">
+    „In den Wechseljahren hatte ich das Gefühl, mein Gesicht rutscht nach unten. Cremes haben nur gebrannt oder geglänzt. Derma Renew nehme ich jetzt seit genau drei Monaten. <strong>Die feinen Knitterfalten am Hals und Dekolleté sind fast unsichtbar geworden, und meine Haut spannt überhaupt nicht mehr.</strong> Für mich die ehrlichste Lösung auf dem Markt.“
+  </Zitat>
+
+  <h2>Unser Fazit und Empfehlung für Leserinnen ab 40</h2>
+
+  <p><strong>Der Menopausen-Kollagen-Knick ist real.</strong> Er trifft jede Frau zwischen 40 und 55 mit biologischer Härte.</p>
+
+  <p>Aber Sie müssen diesen rapiden Verlust nicht tatenlos hinnehmen. <strong>Hören Sie auf, Geld in teure Tiegel zu investieren</strong>, deren Inhaltsstoffe die 500-Dalton-Hürde Ihrer Hautbarriere ohnehin niemals überwinden können.</p>
+
+  <p class="big">Geben Sie Ihren Fibroblasten die Bausteine und das enzymatische Signal, das sie jetzt dringend benötigen. Von innen. Über die Blutbahn. Direkt an der Wurzel.</p>
+
+  <Angebot
+    href={ctaUrl}
+    cta="Verfügbarkeit prüfen und Rabatt sichern →"
+    seals={[
+      { label: '60 Tage Geld-zurück-Garantie', icon: '✓' },
+      { label: 'Sichere Bezahlung', icon: '🔒' },
+      { label: 'Gratis Expressversand bei Mehrfachpaketen', icon: '🚚' },
+      { label: 'Nur 2 Kapseln täglich', icon: '💊' },
+    ]}
+  >
+    <h2 style="margin-top:0">Sonderaktion für Neukundinnen: Jetzt Verfügbarkeit prüfen</h2>
+    <p>Da Derma Renew Komplex nach pharmazeutischen Qualitätsstandards in zertifizierten Anlagen hergestellt wird und ausschließlich hochwertige marine Peptide verwendet, <span class="upd">kommt es aufgrund der hohen Nachfrage immer wieder zu Lieferengpässen.</span></p>
+    <p>Über den nachfolgenden Link hat die Redaktion ein Kontingent für unsere Leserinnen reserviert. <strong>Die Vorteile der aktuellen Leser-Aktion:</strong></p>
+    <ul class="checks">
+      <li><strong>Bis zu 40 % Rabatt</strong> auf die empfohlenen Vorteilspakete (3- und 6-Monats-Vorrat für den vollen 90-Tage-Zellzyklus).</li>
+      <li><strong>100 % risikofrei testen:</strong> volle <strong>60-Tage-Geld-zurück-Garantie</strong>. Sollten Sie nach zwei Monaten keine spürbare Verbesserung Ihrer Hautfestigkeit und Dichte bemerken, erhalten Sie den vollen Kaufpreis erstattet, selbst bei bereits geöffneten Packungen.</li>
+      <li><strong>Kostenloser Expressversand</strong> innerhalb Deutschlands und Österreichs bei Mehrfachpackungen.</li>
+    </ul>
+  </Angebot>
+
+  <Faq items={faq} />
+  <!-- ARTIKEL ENDE -->
+</JournalLayout>

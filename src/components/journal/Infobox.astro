@@ -1,0 +1,14 @@
+---
+// Coloured box for a key fact or warning. Body text goes in the slot.
+interface Props {
+  title?: string;
+  /** blue = fact, yellow = tip, red = warning */
+  tone?: 'blue' | 'yellow' | 'red';
+}
+const { title, tone = 'blue' } = Astro.props;
+---
+
+<div class:list={['box', `box--${tone}`]}>
+  {title && <p class="box__h">{title}</p>}
+  <slot />
+</div>

@@ -439,6 +439,55 @@ const starLabels = ['5 Sterne', '4 Sterne', '3 Sterne', '2 Sterne', '1 Stern'];
   #adv-root .cr__f > span:last-child { white-space: nowrap; flex: none; }
   #adv-root .cr__f .stars { font-size: 11px; letter-spacing: 0; margin-right: 3px; }
 
+  /* lead paragraph, marker, check and number lists */
+  #adv-root .article .lead { font-size: 20px; line-height: 1.55; }
+  #adv-root .article mark { background: linear-gradient(transparent 55%, #ffe58a 55%); color: inherit; padding: 0 1px; }
+  #adv-root .article .big { font: 700 22px/1.4 Montserrat, sans-serif; color: var(--ink); margin: 20px 0; }
+  #adv-root .article ul.checks { list-style: none; padding: 0; }
+  #adv-root .article ul.checks li { position: relative; padding-left: 34px; margin-bottom: 12px; }
+  #adv-root .article ul.checks li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font: 700 14px/24px Montserrat, sans-serif; text-align: center; }
+  #adv-root .article ol.nums { list-style: none; padding: 0; counter-reset: n; }
+  #adv-root .article ol.nums > li { counter-increment: n; position: relative; background: #f6f8fa; border: 1px solid var(--line); border-radius: 8px; padding: 16px 16px 16px 64px; margin-bottom: 12px; }
+  #adv-root .article ol.nums > li::before { content: counter(n); position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--masthead); color: #fff; font: 700 17px/34px Montserrat, sans-serif; text-align: center; }
+  #adv-root .article ol.nums > li > strong:first-child { display: block; font: 700 18px/1.35 Montserrat, sans-serif; color: var(--ink); margin-bottom: 4px; }
+
+  /* info box */
+  #adv-root .box { border-radius: 8px; padding: 18px 20px 4px; margin: 24px 0; border-left: 5px solid; }
+  #adv-root .box--blue { background: #eef6f9; border-color: var(--crumb-mark); }
+  #adv-root .box--yellow { background: #fff8db; border-color: var(--hl); }
+  #adv-root .box--red { background: #fdeeee; border-color: #d93636; }
+  #adv-root .article .box__h { font: 700 17px/1.35 Montserrat, sans-serif; color: var(--ink); margin: 0 0 10px; text-transform: uppercase; letter-spacing: .4px; }
+
+  /* big numbers */
+  #adv-root .facts { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 10px; margin: 24px 0; }
+  #adv-root .fact { background: var(--masthead); color: #fff; border-radius: 8px; padding: 18px 12px; text-align: center; }
+  #adv-root .fact__v { display: block; font: 700 34px/1.1 Montserrat, sans-serif; color: var(--hl); }
+  #adv-root .fact__l { display: block; font: 600 14px/1.4 "Open Sans", sans-serif; margin-top: 6px; }
+  @media (max-width: 520px) { #adv-root .facts { grid-template-columns: 1fr; } #adv-root .fact__v { font-size: 30px; } }
+
+  /* timeline */
+  #adv-root .article ol.tl { list-style: none; padding: 0 0 0 26px; margin: 24px 0; border-left: 3px solid #cfe3ea; margin-left: 10px; }
+  #adv-root .article .tl__step { position: relative; margin: 0 0 22px; padding-left: 4px; }
+  #adv-root .article .tl__step::before { content: ""; position: absolute; left: -38px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); border: 4px solid #fff; box-shadow: 0 0 0 2px var(--green); }
+  #adv-root .article .tl__label { display: inline-block; font: 700 13px/1 Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: #fff; background: var(--crumb-mark); border-radius: 3px; padding: 5px 8px; margin-bottom: 6px; }
+  #adv-root .article .tl__title { font: 700 18px/1.35 Montserrat, sans-serif; color: var(--ink); margin: 0 0 4px; }
+  #adv-root .article .tl__text { margin: 0; }
+
+  /* customer quote */
+  #adv-root .quote { margin: 20px 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  #adv-root .article .quote blockquote { border: 0; padding: 0; margin: 6px 0 14px; font-style: italic; }
+  #adv-root .quote figcaption { display: flex; align-items: center; gap: 10px; font: 400 15px/1.4 "Open Sans", sans-serif; color: #555; }
+  #adv-root .quote figcaption b { color: var(--ink); }
+  #adv-root .quote .av { width: 40px; height: 40px; }
+
+  /* FAQ */
+  #adv-root .faq details { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 10px; background: #fff; }
+  #adv-root .faq summary { cursor: pointer; list-style: none; position: relative; padding: 14px 44px 14px 16px; font: 700 17px/1.4 Montserrat, sans-serif; color: var(--ink); }
+  #adv-root .faq summary::-webkit-details-marker { display: none; }
+  #adv-root .faq summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font: 700 24px/1 Montserrat, sans-serif; color: var(--crumb-mark); }
+  #adv-root .faq details[open] summary::after { content: "–"; }
+  #adv-root .faq__a { padding: 0 16px 4px; }
+
   /* disclaimer */
   #adv-root .disc { margin-top: 28px; font: 400 14px/1.5 "Open Sans", sans-serif; color: #a1a7b2; }
   #adv-root .article .disc p { margin: 0 0 14px; }
