@@ -1,4 +1,4 @@
-const PIXEL_ID = process.env.META_PIXEL_ID || '2206226816602641';
+const PIXEL_ID = process.env.META_PIXEL_ID || '1508618871088989';
 const ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN;
 const GRAPH_API_VERSION = process.env.META_GRAPH_API_VERSION || 'v23.0';
 const ALLOWED_HOSTS = new Set([

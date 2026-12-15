@@ -19,6 +19,20 @@
     return undefined;
   }
 
+  // On the first ad landing, fbevents.js has not set _fbc yet, so the server
+  // PageView would lose the click ID. Build it from fbclid in Meta's format.
+  function getFbc() {
+    var fromCookie = getCookie('_fbc');
+    if (fromCookie) return fromCookie;
+    try {
+      var fbclid = new URLSearchParams(window.location.search).get('fbclid');
+      if (fbclid) return 'fb.1.' + Date.now() + '.' + fbclid;
+    } catch (_error) {
+      // Ignore malformed URLs.
+    }
+    return undefined;
+  }
+
   function sendServerEvent(payload) {
     var body = JSON.stringify(payload);
     if (navigator.sendBeacon) {
@@ -53,7 +67,7 @@
       event_source_url: window.location.href,
       custom_data: data,
       fbp: getCookie('_fbp'),
-      fbc: getCookie('_fbc')
+      fbc: getFbc()
     });
 
     return id;
