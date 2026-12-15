@@ -1,0 +1,25 @@
+---
+// Shop-style customer review. Only use real reviews you are allowed to publish.
+interface Props {
+  name: string;
+  title: string;
+  /** e.g. "27. Januar 2026" */
+  date: string;
+  country?: string;
+  avatar?: string;
+  verified?: boolean;
+}
+const { name, title, date, country = 'Deutschland', avatar, verified = true } = Astro.props;
+const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('');
+---
+
+<div class="rev">
+  <div class="rev__who">
+    {avatar ? <img class="av" src={avatar} alt="" loading="lazy" /> : <div class="av">{initials}</div>}
+    {name}
+  </div>
+  <div class="rev__title"><span class="stars">★★★★★</span><span>{title}</span></div>
+  <p class="rev__when">Bewertet in {country} am {date}</p>
+  {verified && <p class="rev__ver">Verifizierter Kauf</p>}
+  <p><slot /></p>
+</div>

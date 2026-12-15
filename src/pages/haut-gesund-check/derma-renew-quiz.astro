@@ -1,0 +1,928 @@
+---
+// Derma Renew Komplex – Haut-Quiz (Dermapuris)
+// German rebuild of a multi-step skin quiz that ends on the Dermapuris product page.
+// All steps are rendered client-side from the STEPS array below; images live in /public/images/quiz-derma/.
+
+const title = "Haut-Quiz: Finde deine Routine in 60 Sekunden | Dermapuris";
+const description = "Beantworte 12 kurze Fragen zu deiner Haut und erhalte deine persönliche Empfehlung für eine Hautpflege-Routine von innen – inklusive Gratis-Extras.";
+const productUrl = "https://meindermapuris.de/products/derma-renew-komplex?variant=52503609278805";
+const img = (name: string) => `/images/quiz-derma/${name}.webp`;
+---
+
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Meta Pixel Code -->
+  <script is:inline>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2206226816602641');
+  </script>
+  <script is:inline src="/js/meta-tracker.js"></script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=2206226816602641&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <!-- Microsoft Clarity -->
+  <script is:inline>
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ve5i1dxhd4");
+  </script>
+
+  <!-- Google Analytics 4 -->
+  <script is:inline src="https://www.googletagmanager.com/gtag/js?id=G-TN4L5T7MFY" async></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TN4L5T7MFY');
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF7F1" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/images/gesofav.png" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={img('intro-hero')} />
+  <meta property="og:locale" content="de_DE" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href={img('intro-hero')} />
+</head>
+
+<body>
+  <header class="qz-header">
+    <div class="qz-header-inner">
+      <button class="qz-back" id="qz-back" type="button" aria-label="Zurück" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="qz-logo">Dermapuris</span>
+      <span class="qz-count" id="qz-count" aria-live="polite"></span>
+    </div>
+    <div class="qz-progress" aria-hidden="true"><div class="qz-progress-fill" id="qz-progress"></div></div>
+    <div class="qz-banner">Winter-Aktion · Gratis-Extras im Wert von 72 €</div>
+  </header>
+
+  <main class="qz-main">
+    <div class="qz-stage" id="qz-stage" aria-live="polite"></div>
+  </main>
+
+  <div class="qz-cta-bar" id="qz-cta-bar" hidden>
+    <button class="qz-btn" id="qz-cta" type="button">Weiter</button>
+  </div>
+
+  <footer class="qz-footer">
+    <p>Derma Renew Komplex ist ein Nahrungsergänzungsmittel. Biotin, Vitamin B2, Niacin und Vitamin A tragen zur Erhaltung normaler Haut bei. Eine ausgewogene, abwechslungsreiche Ernährung und eine gesunde Lebensweise sind wichtig. Abbildungen illustrativ, teils KI-generiert. Persönliche Erfahrungen; Ergebnisse können unterschiedlich ausfallen.</p>
+    <p><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p>
+  </footer>
+
+  <script is:inline define:vars={{ productUrl, imgBase: '/images/quiz-derma/' }}>
+  (function () {
+    var IMG = function (n) { return imgBase + n + '.webp'; };
+    var state = { answers: {}, history: [], index: 0 };
+    var stage = document.getElementById('qz-stage');
+    var backBtn = document.getElementById('qz-back');
+    var progress = document.getElementById('qz-progress');
+    var count = document.getElementById('qz-count');
+    var ctaBar = document.getElementById('qz-cta-bar');
+    var ctaBtn = document.getElementById('qz-cta');
+
+    function track(name, data) {
+      try { if (window.GHMeta) window.GHMeta.track(name, data || {}); } catch (e) {}
+      try { if (window.gtag) window.gtag('event', name, data || {}); } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function label(stepId) {
+      var step = STEPS.find(function (s) { return s.id === stepId; });
+      var val = state.answers[stepId];
+      if (!step || val == null) return '';
+      var ids = Array.isArray(val) ? val : [val];
+      return ids.map(function (id) {
+        var o = step.options.find(function (o) { return o.id === id; });
+        return o ? (o.short || o.text) : '';
+      }).filter(Boolean);
+    }
+
+    function ageCmp() {
+      var o = STEPS[0].options.find(function (o) { return o.id === state.answers.age; });
+      return o ? o.cmp : 'in deinem Alter';
+    }
+
+    function joinDe(list) {
+      if (!list.length) return '';
+      if (list.length === 1) return list[0];
+      return list.slice(0, -1).join(', ') + ' und ' + list[list.length - 1];
+    }
+
+    function tpl(str) {
+      return str
+        .replace(/\{\{age\}\}/g, esc(joinDe(label('age')) || 'deinem Alter'))
+        .replace(/\{\{zones\}\}/g, esc(joinDe(label('zones')) || 'Gesicht'))
+        .replace(/\{\{tried\}\}/g, esc(joinDe(label('tried')) || 'äußere Pflege'));
+    }
+
+    function picture(name, alt, cls) {
+      return '<div class="qz-img ' + (cls || '') + '"><img src="' + IMG(name) + '" alt="' + esc(alt) +
+        '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'is-missing\');this.remove()"></div>';
+    }
+
+    var check = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var cross = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+
+    // ------------------------------------------------------------------
+    // Quiz content
+    // ------------------------------------------------------------------
+    var STEPS = [
+      {
+        id: 'age', type: 'single', question: 'Wie alt bist du?',
+        intro: true,
+        options: [
+          { id: 'u40', text: 'Unter 40', short: 'unter 40', cmp: 'unter 40' },
+          { id: '40', text: '40 – 49', short: '40 bis 49', cmp: 'zwischen 40 und 49' },
+          { id: '50', text: '50 – 59', short: '50 bis 59', cmp: 'zwischen 50 und 59' },
+          { id: '60', text: '60 – 69', short: '60 bis 69', cmp: 'zwischen 60 und 69' },
+          { id: '70', text: '70 +', short: 'über 70', cmp: 'über 70' }
+        ]
+      },
+      {
+        id: 'duration', type: 'single', question: 'Seit wann beschäftigt dich deine Haut?',
+        options: [
+          { id: 'lt1', text: 'Seit weniger als einem Jahr', icon: '🌱' },
+          { id: '1-3', text: 'Seit 1 – 3 Jahren', icon: '🗓️' },
+          { id: '3-5', text: 'Seit 3 – 5 Jahren', icon: '⏳' },
+          { id: 'gt5', text: 'Seit mehr als 5 Jahren', icon: '🕰️' },
+          { id: 'always', text: 'Eigentlich schon immer', icon: '💭' }
+        ]
+      },
+      {
+        id: 'photos', type: 'single', question: 'Wenn du dich auf aktuellen Fotos siehst, dann …',
+        options: [
+          { id: 'recognize', text: '… erkenne ich mich manchmal kaum wieder', icon: '🤳' },
+          { id: 'older', text: '… sehe ich älter aus, als ich mich fühle', icon: '🪞' },
+          { id: 'avoid', text: '… gehe ich Fotos lieber aus dem Weg', icon: '🙈' },
+          { id: 'fine', text: '… bin ich zufrieden und möchte es bleiben', icon: '😊' }
+        ]
+      },
+      {
+        id: 'concern', type: 'single', question: 'Was stört dich beim Blick in den Spiegel am meisten?',
+        options: [
+          { id: 'deep', text: 'Tiefe Falten & Furchen', short: 'tiefe Falten' },
+          { id: 'fine', text: 'Feine Linien', short: 'feine Linien' },
+          { id: 'sagging', text: 'Nachlassende Spannkraft', short: 'nachlassende Spannkraft' },
+          { id: 'crepey', text: 'Knittrige, dünne Hautstruktur', short: 'knittrige Haut' },
+          { id: 'spots', text: 'Pigmentflecken & unebener Teint', short: 'Pigmentflecken' },
+          { id: 'dull', text: 'Müder, fahler Teint', short: 'müder Teint' }
+        ]
+      },
+      {
+        id: 'zones', type: 'multi', question: 'Wo wünschst du dir die größte Veränderung?',
+        hint: 'Mehrfachauswahl möglich – die meisten Frauen wählen 3 oder mehr.',
+        options: [
+          { id: 'naso', text: 'Nasolabialfalten', short: 'Nasolabialfalten' },
+          { id: 'mario', text: 'Marionettenfalten', short: 'Marionettenfalten' },
+          { id: 'mouth', text: 'Fältchen um den Mund', short: 'Mundpartie' },
+          { id: 'eyes', text: 'Krähenfüße & Augenpartie', short: 'Augenpartie' },
+          { id: 'forehead', text: 'Stirnfalten', short: 'Stirn' },
+          { id: 'jaw', text: 'Kinnpartie & Wangen', short: 'Kinnpartie' },
+          { id: 'neck', text: 'Hals & Dekolleté', short: 'Hals' }
+        ]
+      },
+      {
+        id: 'stage', type: 'image', question: 'Welches Foto kommt deiner Haut heute am nächsten?',
+        hint: 'Sei ehrlich zu dir – es gibt keine falsche Antwort.',
+        options: [
+          { id: 's1', text: 'Stufe 1', sub: 'Erste feine Linien', img: 'stage-1' },
+          { id: 's2', text: 'Stufe 2', sub: 'Linien bleiben sichtbar', img: 'stage-2' },
+          { id: 's3', text: 'Stufe 3', sub: 'Ausgeprägte Falten', img: 'stage-3' },
+          { id: 's4', text: 'Stufe 4', sub: 'Tiefe Falten', img: 'stage-4' }
+        ]
+      },
+      { id: 'belief', type: 'info', cta: 'Verstanden, weiter', render: renderBelief },
+      {
+        id: 'tried', type: 'multi', question: 'Was hast du schon ausprobiert?',
+        hint: 'Mehrfachauswahl möglich',
+        exclusive: 'nothing',
+        options: [
+          { id: 'creams', text: 'Anti-Aging-Cremes', short: 'Cremes', icon: '🧴' },
+          { id: 'retinol', text: 'Retinol oder Seren', short: 'Seren', icon: '💧' },
+          { id: 'collagen', text: 'Kollagenpulver oder -drinks', short: 'Kollagenpulver', icon: '🥤' },
+          { id: 'devices', text: 'Gua Sha, Roller oder LED-Geräte', short: 'Beauty-Tools', icon: '✨' },
+          { id: 'nothing', text: 'Noch nichts davon', short: 'noch nichts', icon: '🤷‍♀️' }
+        ]
+      },
+      {
+        id: 'outcome', type: 'single', question: 'Und wie zufrieden warst du damit?',
+        skip: function () { var t = state.answers.tried || []; return !t.length || (t.length === 1 && t[0] === 'nothing'); },
+        options: [
+          { id: 'great', text: 'Ich habe einen Unterschied gesehen', icon: '🙂' },
+          { id: 'small', text: 'Kleine Verbesserungen', icon: '🤏' },
+          { id: 'barely', text: 'Kaum etwas bemerkt', icon: '😐' },
+          { id: 'waste', text: 'Rausgeschmissenes Geld', icon: '💸' },
+          { id: 'irritated', text: 'Meine Haut hat gereizt reagiert', icon: '😣' }
+        ]
+      },
+      { id: 'mechanism', type: 'info', cta: 'Weiter', render: renderMechanism },
+      {
+        id: 'botox', type: 'single', question: 'Hast du schon über Botox oder Filler nachgedacht?',
+        hint: 'Falls ja: Was hat dich bisher davon abgehalten?',
+        options: [
+          { id: 'frozen', text: 'Angst, maskenhaft auszusehen', icon: '🎭' },
+          { id: 'side', text: 'Sorge vor Nebenwirkungen', icon: '⚠️' },
+          { id: 'cost', text: 'Auf Dauer zu teuer', icon: '💶' },
+          { id: 'needles', text: 'Ich mag keine Spritzen', icon: '💉' },
+          { id: 'never', text: 'Kommt für mich nicht infrage', icon: '🙅‍♀️' }
+        ]
+      },
+      { id: 'botox-truth', type: 'info', cta: 'Weiter', render: renderBotox },
+      {
+        id: 'goal', type: 'single', question: 'Was soll sich in 12 Wochen für dich verändern?',
+        lead: 'goal-confident',
+        options: [
+          { id: 'confidence', text: 'Mein Selbstbewusstsein', icon: '💫' },
+          { id: 'photos', text: 'Wie ich mich auf Fotos fühle', icon: '📸' },
+          { id: 'nomakeup', text: 'Mich ungeschminkt wohlfühlen', icon: '🌿' },
+          { id: 'all', text: 'Alles – ich bin bereit', icon: '🔥' }
+        ]
+      },
+      { id: 'compare', type: 'info', cta: 'Klingt gut, weiter', render: renderCompare },
+      {
+        id: 'pledge', type: 'single', render: renderPledgeHead,
+        options: [
+          { id: 'yes', text: 'Ja, ich bin dabei! 💪' },
+          { id: 'maybe', text: 'Ich denke schon – zeig mir meinen Plan' }
+        ]
+      },
+      { id: 'analysis', type: 'loader', render: renderAnalysis },
+      { id: 'result', type: 'info', cta: 'Meine Vorteile freischalten', render: renderResult },
+      { id: 'unlock', type: 'loader', render: renderUnlock },
+      { id: 'offer', type: 'offer', render: renderOffer }
+    ];
+
+    var QUESTION_IDS = STEPS.filter(function (s) { return s.options; }).map(function (s) { return s.id; });
+
+    // ------------------------------------------------------------------
+    // Info screens
+    // ------------------------------------------------------------------
+    function renderBelief() {
+      return '' +
+        '<p class="qz-eyebrow">Gut zu wissen</p>' +
+        '<h1 class="qz-h1">Die Linien, die du heute siehst, sind über <em>Jahre</em> entstanden.</h1>' +
+        '<div class="qz-card qz-chart">' +
+          '<svg viewBox="0 0 320 170" role="img" aria-label="Schematische Darstellung: Der Kollagengehalt der Haut nimmt mit den Jahren ab">' +
+            '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98B5E" stop-opacity=".35"/><stop offset="1" stop-color="#C98B5E" stop-opacity="0"/></linearGradient></defs>' +
+            '<g stroke="#E8DFD3" stroke-width="1"><line x1="30" y1="20" x2="310" y2="20"/><line x1="30" y1="65" x2="310" y2="65"/><line x1="30" y1="110" x2="310" y2="110"/><line x1="30" y1="140" x2="310" y2="140"/></g>' +
+            '<path d="M30 28 C 90 30, 130 48, 170 72 S 260 118, 310 128 L310 140 L30 140 Z" fill="url(#g1)"/>' +
+            '<path class="qz-draw" d="M30 28 C 90 30, 130 48, 170 72 S 260 118, 310 128" fill="none" stroke="#B8774A" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="250" cy="111" r="6" fill="#1F2A3A"/><circle cx="250" cy="111" r="11" fill="none" stroke="#1F2A3A" stroke-opacity=".25" stroke-width="2"/>' +
+            '<g font-size="11" fill="#7A6E62" font-family="Plus Jakarta Sans, sans-serif"><text x="30" y="158">25</text><text x="100" y="158">35</text><text x="170" y="158">45</text><text x="240" y="158">55</text><text x="292" y="158">65+</text></g>' +
+            '<text x="236" y="96" font-size="11" font-weight="700" fill="#1F2A3A" font-family="Plus Jakarta Sans, sans-serif">Du</text>' +
+          '</svg>' +
+          '<p class="qz-caption">Kollagen in der Haut – schematische Darstellung</p>' +
+        '</div>' +
+        '<p class="qz-p">Ab Mitte 20 bildet der Körper nach und nach weniger eigenes Kollagen. Die Veränderung ist so langsam, dass man sie lange nicht bemerkt – bis die Linien auch dann bleiben, wenn das Gesicht entspannt ist.</p>' +
+        '<p class="qz-p">Deshalb lohnt es sich, deine Pflege nicht nur von außen zu denken: <strong>Was du deiner Haut täglich über die Ernährung mitgibst, gehört genauso zur Routine.</strong></p>';
+    }
+
+    function renderMechanism() {
+      var t = state.answers.tried || [];
+      var collagen = t.indexOf('collagen') > -1;
+      var topical = t.indexOf('creams') > -1 || t.indexOf('retinol') > -1 || t.indexOf('devices') > -1;
+      if (collagen) {
+        return '' +
+          '<p class="qz-eyebrow">Dein Ergebnis bisher</p>' +
+          '<h1 class="qz-h1">Kollagen war ein guter Anfang. <em>Aber nur ein Baustein.</em></h1>' +
+          picture('mechanism-layers', 'Illustration der Hautschichten mit Kollagenfasern', 'qz-img-wide') +
+          '<p class="qz-p">Viele Kollagenpulver enthalten genau eins: Kollagen. Deine Haut braucht im Alltag aber mehr als einen einzelnen Bestandteil – zum Beispiel Vitamine, die nachweislich zur Erhaltung normaler Haut beitragen.</p>' +
+          '<ul class="qz-list">' +
+            '<li>' + check + '<span><strong>400 mg Peptan® F Kollagen</strong> – benannter Markenrohstoff</span></li>' +
+            '<li>' + check + '<span><strong>97,1 mg Hyaluronsäure</strong> und <strong>200 mg MSM</strong></span></li>' +
+            '<li>' + check + '<span><strong>Biotin, B2, Niacin & Vitamin A</strong> tragen zur Erhaltung normaler Haut bei</span></li>' +
+          '</ul>' +
+          '<p class="qz-p">Alles zusammen in <strong>zwei Kapseln</strong> – ohne Anrühren, ohne Abmessen.</p>';
+      }
+      if (topical) {
+        return '' +
+          '<p class="qz-eyebrow">Dein Ergebnis bisher</p>' +
+          '<h1 class="qz-h1">Deine Pflege hat nicht versagt. <em>Sie wirkt nur von außen.</em></h1>' +
+          picture('mechanism-layers', 'Illustration der Hautschichten mit Kollagenfasern', 'qz-img-wide') +
+          '<p class="qz-p">Cremes, Seren und Tools pflegen die Hautoberfläche – und das ist wichtig. Doch deine Haut wird zusätzlich von innen versorgt: über die Nährstoffe, die du täglich aufnimmst.</p>' +
+          '<p class="qz-p">Genau hier setzt eine Routine von innen an. <strong>Biotin, Vitamin B2, Niacin und Vitamin A tragen zur Erhaltung normaler Haut bei</strong> – als Ergänzung zu deiner gewohnten Pflege, nicht als Ersatz.</p>' +
+          '<div class="qz-callout"><span class="qz-callout-ic">🧴 + 💊</span><span>Behalte deine Lieblingscreme. Ergänze sie um zwei Kapseln am Tag.</span></div>';
+      }
+      return '' +
+        '<p class="qz-eyebrow">Gute Nachricht</p>' +
+        '<h1 class="qz-h1">Du musst nicht mit sechs Produkten anfangen. <em>Eins reicht für den Start.</em></h1>' +
+        '<div class="qz-duo">' +
+          '<figure>' + picture('routine-clutter', 'Überfülltes Badregal mit vielen Pflegeprodukten', 'qz-img-sq') + '<figcaption>' + cross + ' Sechs Produkte, sechs Schritte</figcaption></figure>' +
+          '<figure>' + picture('routine-simple', 'Ein Glas Derma Renew Komplex neben einem Glas Wasser', 'qz-img-sq') + '<figcaption class="is-good">' + check + ' Ein Glas, zwei Kapseln</figcaption></figure>' +
+        '</div>' +
+        '<p class="qz-p">Viele Frauen stellen sich nach und nach eine Sammlung aus Kollagen, Hyaluron und Hautvitaminen zusammen – teuer, unübersichtlich und schwer durchzuhalten.</p>' +
+        '<p class="qz-p">Derma Renew bündelt <strong>13 aktive Bestandteile</strong> in einer Tagesportion. So startest du direkt mit einer einfachen Routine, die in deinen Alltag passt.</p>';
+    }
+
+    function renderBotox() {
+      return '' +
+        '<p class="qz-eyebrow">Du bist nicht allein</p>' +
+        '<h1 class="qz-h1">Es gibt einen Grund, warum so viele Frauen bei Botox <em>zögern.</em></h1>' +
+        picture('botox', 'Spritze und Ampullen auf einem Klinik-Tablett', 'qz-img-wide') +
+        '<p class="qz-p">Behandlungen in der Praxis können wirken – aber sie verlangen Pflege: Die Wirkung von Botox lässt nach einigen Monaten nach, Filler brauchen Auffrischungen. Jeder Termin bedeutet Kosten, Nadeln und die Sorge, „gemacht“ auszusehen.</p>' +
+        '<div class="qz-stats">' +
+          '<div><strong>Alle paar Monate</strong><span>neuer Termin</span></div>' +
+          '<div><strong>2 Kapseln</strong><span>täglich, zu Hause</span></div>' +
+        '</div>' +
+        '<p class="qz-p">Immer mehr Frauen entscheiden sich deshalb für eine <strong>einfache, nicht-invasive Routine</strong>, die sie selbst in der Hand haben.</p>';
+    }
+
+    function renderCompare() {
+      var rows = [
+        ['Kollagenpulver anrühren', '400 mg Peptan® F Kollagen'],
+        ['Extra Hyaluron-Präparat', '97,1 mg Hyaluronsäure + 200 mg MSM'],
+        ['Separate Haut-Vitamine', 'Biotin, B2, Niacin & Vitamin A für normale Haut'],
+        ['3 Produkte, 3 Routinen', '1 Glas, 2 Kapseln am Tag']
+      ];
+      return '' +
+        '<p class="qz-eyebrow">Deine Routine im Vergleich</p>' +
+        '<h1 class="qz-h1">Gleiche Ziele. <em>Eine Routine.</em></h1>' +
+        '<div class="qz-compare">' +
+          '<div class="qz-compare-head"><span>Bisher</span><span>Derma Renew</span></div>' +
+          rows.map(function (r) {
+            return '<div class="qz-compare-row"><span class="is-bad">' + cross + r[0] + '</span><span class="is-good">' + check + r[1] + '</span></div>';
+          }).join('') +
+        '</div>' +
+        picture('routine-simple', 'Derma Renew Komplex auf einem hellen Waschtisch', 'qz-img-wide qz-img-soft') +
+        '<p class="qz-p">Kollagen, Hyaluron, MSM, drei Pflanzenextrakte und sieben Vitamine – <strong>klar deklariert, hergestellt in der EU.</strong></p>';
+    }
+
+    function renderPledgeHead() {
+      return '' +
+        '<div class="qz-pledge-ic" aria-hidden="true">⏱️</div>' +
+        '<p class="qz-eyebrow">Fast geschafft</p>' +
+        '<h1 class="qz-h1">Deine Routine dauert <em>10 Sekunden</em> am Tag.</h1>' +
+        '<p class="qz-p qz-center">Zwei Kapseln mit Wasser – am besten zu einer festen Zeit, zum Beispiel beim Frühstück. Bist du bereit, 12 Wochen dranzubleiben?</p>';
+    }
+
+    function renderAnalysis() {
+      return '' +
+        '<div class="qz-loader">' +
+          '<div class="qz-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="qz-ring-bg"/><circle cx="60" cy="60" r="52" class="qz-ring-fg" id="qz-ring"/></svg><span id="qz-pct">0%</span></div>' +
+          '<h1 class="qz-h2">Wir erstellen dein Haut-Profil …</h1>' +
+          '<ul class="qz-tasks" id="qz-tasks">' +
+            '<li>Analysiere deine Zonen: ' + tpl('{{zones}}') + '</li>' +
+            '<li>Vergleiche mit Frauen ' + esc(ageCmp()) + '</li>' +
+            '<li>Berücksichtige bisherige Pflege: ' + tpl('{{tried}}') + '</li>' +
+            '<li>Stelle deine 12-Wochen-Routine zusammen</li>' +
+          '</ul>' +
+        '</div>';
+    }
+
+    function renderUnlock() {
+      return '' +
+        '<div class="qz-loader">' +
+          '<div class="qz-gift" aria-hidden="true">🎁</div>' +
+          '<h1 class="qz-h2">Einen Moment – wir schalten deine Vorteile frei …</h1>' +
+          '<div class="qz-bar"><div class="qz-bar-fill" id="qz-bar"></div></div>' +
+          '<p class="qz-muted">Bitte schließe diese Seite nicht.</p>' +
+        '</div>';
+    }
+
+    var STAGE_PROFILE = {
+      s1: { pattern: 'Dynamisch (beim Lächeln sichtbar)', depth: 'Erste feine Linien', fit: 'Ideal für einen frühen Start' },
+      s2: { pattern: 'Beginnend statisch (auch in Ruhe sichtbar)', depth: 'Leichte bis mittlere Falten', fit: 'Sehr gut' },
+      s3: { pattern: 'Statisch (in Ruhe sichtbar)', depth: 'Ausgeprägte Falten', fit: 'Sehr gut' },
+      s4: { pattern: 'Statisch (in Ruhe sichtbar)', depth: 'Tiefe, gefestigte Falten', fit: 'Gut – mit Geduld' }
+    };
+
+    function renderResult() {
+      var p = STAGE_PROFILE[state.answers.stage] || STAGE_PROFILE.s2;
+      var stageNo = (state.answers.stage || 's2').slice(1);
+      var row = function (k, v) { return '<div class="qz-row"><span>' + k + '</span><strong>' + v + '</strong></div>'; };
+      return '' +
+        '<div class="qz-pill">' + check + ' Quiz abgeschlossen</div>' +
+        '<h1 class="qz-h1">Dein Haut-Profil: <em>Stufe ' + stageNo + ' von 4</em></h1>' +
+        '<div class="qz-card qz-profile">' +
+          '<div class="qz-meter" aria-hidden="true">' + [1, 2, 3, 4].map(function (i) { return '<span class="' + (i <= +stageNo ? 'on' : '') + '"></span>'; }).join('') + '</div>' +
+          row('Muster', p.pattern) +
+          row('Ausprägung', p.depth) +
+          row('Deine Zonen', tpl('{{zones}}')) +
+          row('Bisher versucht', tpl('{{tried}}')) +
+          row('Routine-Fit', '<span class="qz-good">' + p.fit + '</span>') +
+        '</div>' +
+        '<h2 class="qz-h2 qz-left">Deine ersten 12 Wochen</h2>' +
+        '<ol class="qz-timeline">' +
+          '<li><b>Woche 1–2</b><span>Routine finden: 2 Kapseln zu einer festen Zeit. Mach dein erstes Vergleichsfoto.</span></li>' +
+          '<li><b>Woche 4</b><span>In Ruhe vergleichen – gleiches Licht, gleiche Perspektive, ohne Filter.</span></li>' +
+          '<li><b>Woche 8</b><span>Deinen Eindruck festhalten – auch, wenn es (noch) nichts ist.</span></li>' +
+          '<li><b>Woche 12</b><span>Bilanz ziehen und entscheiden, ob du die Routine behältst.</span></li>' +
+        '</ol>' +
+        '<blockquote class="qz-quote"><div class="qz-stars">★★★★★</div><p>„In den ersten zwei Wochen? Nichts. Aber ab Woche 4 hab ich gemerkt, dass meine Haut am Morgen anders aussieht. Weniger müde, voller. Nach 8 Wochen hat mich meine Nachbarin gefragt, ob ich was an meiner Pflege geändert hab.“</p><cite>Claudia W., verifizierte Käuferin</cite></blockquote>';
+    }
+
+    function renderOffer() {
+      var url = productUrl + (productUrl.indexOf('?') > -1 ? '&' : '?') + 'utm_source=quiz&utm_medium=funnel&utm_campaign=derma-renew-quiz';
+      var gifts = [
+        ['Gua Sha Stein', '29 €'],
+        ['E-Book: Routinen-Guide', '19 €'],
+        ['E-Book: 30-Tage Skin Reset', '24 €']
+      ];
+      return '' +
+        '<div class="qz-pill">' + check + ' Quiz abgeschlossen · Vorteile freigeschaltet</div>' +
+        '<h1 class="qz-h1">Deine Empfehlung: <em>Derma Renew Komplex</em></h1>' +
+        '<p class="qz-p qz-center">Passend zu deinem Profil (Stufe ' + (state.answers.stage || 's2').slice(1) + ', ' + tpl('{{zones}}') + ') empfehlen wir dir eine 12-Wochen-Routine von innen.</p>' +
+        '<div class="qz-offer">' +
+          picture('offer-bundle', 'Drei Gläser Derma Renew Komplex mit Gua Sha Stein und E-Book', 'qz-img-offer') +
+          '<div class="qz-rating"><span class="qz-stars">★★★★★</span> 4,7 / 5 · aus 378 Bewertungen</div>' +
+          '<ul class="qz-list qz-list-tight">' +
+            '<li>' + check + '<span>13 aktive Bestandteile in 2 Kapseln täglich</span></li>' +
+            '<li>' + check + '<span>Peptan® F Kollagen, Hyaluron, MSM & 7 Vitamine</span></li>' +
+            '<li>' + check + '<span>Hergestellt in der EU, klar deklariert</span></li>' +
+          '</ul>' +
+          '<div class="qz-gifts">' +
+            '<p class="qz-gifts-title">🎁 Deine Gratis-Extras im Wert von 72 €</p>' +
+            gifts.map(function (g) { return '<div class="qz-gift-row"><span>' + check + g[0] + '</span><span><s>' + g[1] + '</s> <b>gratis</b></span></div>'; }).join('') +
+          '</div>' +
+          '<div class="qz-price"><span>Im 3-Monats-Vorrat</span><strong>ab 29,90 € <small>je Glas</small></strong></div>' +
+          '<a class="qz-btn qz-btn-big" id="qz-offer-cta" href="' + url + '">Zu meinem Angebot <span aria-hidden="true">→</span></a>' +
+          '<div class="qz-trust">' +
+            '<span><img src="/images/icon-90-tage-geld-zurueck.svg" alt="" width="22" height="22"> 90 Tage Geld-zurück-Garantie</span>' +
+            '<span><img src="/images/icon-schneller-versand.svg" alt="" width="22" height="22"> Kostenloser Versand in DE</span>' +
+            '<span><img src="/images/icon-sichere-bezahlung.svg" alt="" width="22" height="22"> Abo jederzeit kündbar</span>' +
+          '</div>' +
+        '</div>' +
+        '<p class="qz-muted qz-center">Gratis-Extras bei deiner ersten Abo-Bestellung. Preise und Bedingungen findest du auf der Produktseite.</p>';
+    }
+
+    // ------------------------------------------------------------------
+    // Rendering engine
+    // ------------------------------------------------------------------
+    function visibleSteps() {
+      return STEPS.filter(function (s) { return !(s.skip && s.skip()); });
+    }
+
+    function updateChrome(step) {
+      var vis = visibleSteps();
+      var qs = vis.filter(function (s) { return s.options; });
+      var pos = vis.indexOf(step);
+      var pct = Math.round(((pos + 1) / vis.length) * 100);
+      progress.style.width = pct + '%';
+      var qi = qs.indexOf(step);
+      count.textContent = qi > -1 ? (qi + 1) + ' / ' + qs.length : '';
+      backBtn.hidden = state.history.length === 0 || step.type === 'loader' || step.type === 'offer';
+      document.body.classList.toggle('is-final', step.type === 'offer');
+    }
+
+    function optionHtml(step, o) {
+      var sel = state.answers[step.id];
+      var on = Array.isArray(sel) ? sel.indexOf(o.id) > -1 : sel === o.id;
+      var multi = step.type === 'multi';
+      if (step.type === 'image') {
+        return '<button type="button" class="qz-imgopt' + (on ? ' is-on' : '') + '" data-id="' + o.id + '" aria-pressed="' + on + '">' +
+          picture(o.img, o.text + ': ' + o.sub, 'qz-img-sq') +
+          '<span class="qz-imgopt-label"><b>' + o.text + '</b><small>' + o.sub + '</small></span></button>';
+      }
+      return '<button type="button" class="qz-opt' + (on ? ' is-on' : '') + (multi ? ' is-multi' : '') + '" data-id="' + o.id + '" aria-pressed="' + on + '">' +
+        (o.icon ? '<span class="qz-opt-ic" aria-hidden="true">' + o.icon + '</span>' : '') +
+        '<span class="qz-opt-text">' + o.text + '</span>' +
+        '<span class="qz-opt-mark" aria-hidden="true">' + (multi ? check : '') + '</span></button>';
+    }
+
+    function render(direction) {
+      var vis = visibleSteps();
+      var step = vis[state.index] || vis[0];
+      var html = '';
+
+      if (step.intro) {
+        html += '<div class="qz-intro">' +
+          picture('intro-hero', 'Frau Anfang 50 betrachtet ihre Haut im Morgenlicht', 'qz-img-hero') +
+          '<p class="qz-eyebrow">Kostenloses Haut-Quiz · 60 Sekunden</p>' +
+          '<h1 class="qz-h1">Finde heraus, welche Routine <em>deine Haut</em> wirklich braucht.</h1>' +
+          '<p class="qz-sub">+ Gua Sha Stein & 2 E-Books gratis zu deiner Empfehlung</p>' +
+          '</div>' +
+          '<h2 class="qz-q">' + step.question + '</h2>';
+      } else if (step.render && step.type !== 'single') {
+        html += step.render();
+      } else if (step.render) {
+        html += step.render();
+      } else {
+        if (step.lead) html += picture(step.lead, '', 'qz-img-wide qz-img-lead');
+        html += '<h1 class="qz-q qz-q-lg">' + step.question + '</h1>';
+      }
+      if (step.hint) html += '<p class="qz-hint">' + step.hint + '</p>';
+
+      if (step.options) {
+        var cls = step.type === 'image' ? 'qz-grid' : (step.intro ? 'qz-opts qz-opts-age' : 'qz-opts');
+        html += '<div class="' + cls + '">' + step.options.map(function (o) { return optionHtml(step, o); }).join('') + '</div>';
+      }
+
+      var wrap = document.createElement('section');
+      wrap.className = 'qz-step ' + (direction === 'back' ? 'enter-back' : 'enter') + ' qz-type-' + step.type;
+      wrap.setAttribute('data-step', step.id);
+      wrap.innerHTML = html;
+      stage.innerHTML = '';
+      stage.appendChild(wrap);
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+
+      updateChrome(step);
+      bind(step, wrap);
+      var focusEl = wrap.querySelector('h1, h2');
+      if (focusEl) { focusEl.setAttribute('tabindex', '-1'); focusEl.focus({ preventScroll: true }); }
+    }
+
+    function setCta(text, enabled, onClick) {
+      ctaBar.hidden = false;
+      ctaBtn.textContent = text;
+      ctaBtn.disabled = !enabled;
+      ctaBtn.onclick = onClick;
+    }
+
+    function bind(step, wrap) {
+      ctaBar.hidden = true;
+
+      if (step.type === 'single' || step.type === 'image') {
+        wrap.querySelectorAll('[data-id]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.answers[step.id] = b.getAttribute('data-id');
+            wrap.querySelectorAll('[data-id]').forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-pressed', 'false'); });
+            b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true');
+            if (step.id === 'age') track('QuizStart', { age: state.answers.age });
+            setTimeout(next, 260);
+          });
+        });
+      }
+
+      if (step.type === 'multi') {
+        var sel = state.answers[step.id] = (state.answers[step.id] || []).slice();
+        var refresh = function () {
+          setCta(sel.length ? 'Weiter (' + sel.length + ' ausgewählt)' : 'Bitte mindestens eins wählen', sel.length > 0, next);
+        };
+        wrap.querySelectorAll('[data-id]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var id = b.getAttribute('data-id');
+            var i = sel.indexOf(id);
+            if (i > -1) sel.splice(i, 1); else sel.push(id);
+            if (step.exclusive) {
+              if (id === step.exclusive && i === -1) sel.splice(0, sel.length, id);
+              else if (id !== step.exclusive) { var e = sel.indexOf(step.exclusive); if (e > -1) sel.splice(e, 1); }
+            }
+            wrap.querySelectorAll('[data-id]').forEach(function (x) {
+              var on = sel.indexOf(x.getAttribute('data-id')) > -1;
+              x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on));
+            });
+            refresh();
+          });
+        });
+        refresh();
+      }
+
+      if (step.type === 'info') {
+        setCta(step.cta || 'Weiter', true, function () {
+          if (step.id === 'result') track('QuizComplete', { stage: state.answers.stage, age: state.answers.age });
+          next();
+        });
+      }
+
+      if (step.type === 'loader' && step.id === 'analysis') {
+        var ring = document.getElementById('qz-ring');
+        var pctEl = document.getElementById('qz-pct');
+        var tasks = wrap.querySelectorAll('#qz-tasks li');
+        var C = 2 * Math.PI * 52;
+        ring.style.strokeDasharray = C;
+        ring.style.strokeDashoffset = C;
+        var start = performance.now(), dur = 4200;
+        (function tick(t) {
+          if (!document.body.contains(ring)) return;
+          var p = Math.min(1, (t - start) / dur);
+          var eased = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          ring.style.strokeDashoffset = C * (1 - eased);
+          pctEl.textContent = Math.round(eased * 100) + '%';
+          tasks.forEach(function (li, i) {
+            if (eased > (i + 1) / (tasks.length + .3)) li.classList.add('done');
+            else if (eased > i / (tasks.length + .3)) li.classList.add('active');
+          });
+          if (p < 1) requestAnimationFrame(tick); else setTimeout(next, 500);
+        })(start);
+      }
+
+      if (step.type === 'loader' && step.id === 'unlock') {
+        var bar = document.getElementById('qz-bar');
+        requestAnimationFrame(function () { bar.style.width = '100%'; });
+        setTimeout(function () { if (document.body.contains(bar)) next(); }, 2800);
+      }
+
+      if (step.type === 'offer') {
+        track('ViewContent', { content_name: 'Derma Renew Komplex', content_category: 'quiz_offer' });
+        var cta = document.getElementById('qz-offer-cta');
+        cta.addEventListener('click', function () {
+          track('QuizOfferClick', { stage: state.answers.stage, age: state.answers.age });
+        });
+        ctaBar.hidden = false;
+        ctaBtn.textContent = 'Zu meinem Angebot →';
+        ctaBtn.disabled = false;
+        ctaBtn.onclick = function () { cta.click(); };
+      }
+    }
+
+    function next() {
+      var vis = visibleSteps();
+      var cur = vis[state.index];
+      state.history.push(cur.id);
+      // Re-evaluate visibility after the answer (skip rules may change).
+      vis = visibleSteps();
+      var idx = vis.indexOf(cur);
+      state.index = Math.min(idx + 1, vis.length - 1);
+      persist();
+      history.pushState({ step: vis[state.index].id }, '', '?step=' + (state.index + 1));
+      render('forward');
+    }
+
+    function goBack() {
+      if (!state.history.length) return;
+      var prevId = state.history.pop();
+      // Skip loaders when going back.
+      while (state.history.length && /^(analysis|unlock)$/.test(prevId)) prevId = state.history.pop();
+      var vis = visibleSteps();
+      state.index = Math.max(0, vis.findIndex(function (s) { return s.id === prevId; }));
+      persist();
+      render('back');
+    }
+
+    function persist() {
+      try { sessionStorage.setItem('dr_quiz_v1', JSON.stringify(state)); } catch (e) {}
+    }
+
+    backBtn.addEventListener('click', function () { history.back(); });
+    window.addEventListener('popstate', function () { goBack(); });
+
+    try {
+      var saved = JSON.parse(sessionStorage.getItem('dr_quiz_v1') || 'null');
+      if (saved && saved.answers && /[?&]step=\d+/.test(location.search)) {
+        state = saved;
+        var vis0 = visibleSteps();
+        if (vis0[state.index] && vis0[state.index].type === 'loader') state.index = Math.max(0, state.index - 1);
+      }
+    } catch (e) {}
+    if (!/[?&]step=/.test(location.search)) history.replaceState({ step: 'age' }, '', '?step=1');
+    render('forward');
+  })();
+  </script>
+
+  <style is:global>
+    :root {
+      --cream: #FBF7F1;
+      --sand: #F3ECE2;
+      --line: #E6DCCF;
+      --ink: #1F2A3A;
+      --ink-soft: #4A5566;
+      --muted: #7A6E62;
+      --copper: #B8774A;
+      --copper-dark: #9C6038;
+      --copper-tint: #F6EADF;
+      --blue: #A9BCCB;
+      --green: #2F8F5B;
+      --green-tint: #E3F3E9;
+      --red: #B5544A;
+      --radius: 16px;
+      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --shadow: 0 1px 2px rgba(31, 42, 58, .04), 0 6px 20px rgba(31, 42, 58, .06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: var(--sans); font-size: 16px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh;
+      display: flex; flex-direction: column;
+    }
+    button { font: inherit; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Header */
+    .qz-header { position: sticky; top: 0; z-index: 20; background: rgba(251, 247, 241, .94); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+    .qz-header-inner { max-width: 640px; margin: 0 auto; height: 56px; padding: 0 16px; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+    .qz-logo { grid-column: 2; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 21px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+    .qz-back { grid-column: 1; width: 40px; height: 40px; border: 0; background: transparent; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--ink); }
+    .qz-back:hover { background: var(--sand); }
+    .qz-back[hidden] { display: grid; visibility: hidden; }
+    .qz-count { grid-column: 3; text-align: right; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .qz-progress { height: 3px; background: var(--line); }
+    .qz-progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--copper), #D9A178); transition: width .5s cubic-bezier(.22, .61, .36, 1); }
+    .qz-banner { background: var(--ink); color: #F5EFE6; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 7px 16px; }
+
+    /* Layout */
+    .qz-main { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 22px 16px 32px; }
+    .qz-step { animation: qz-in .45s cubic-bezier(.22, .61, .36, 1) both; }
+    .qz-step.enter-back { animation-name: qz-in-back; }
+    @keyframes qz-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+    @keyframes qz-in-back { from { opacity: 0; transform: translate3d(0, -10px, 0); } to { opacity: 1; transform: none; } }
+    .qz-step h1:focus, .qz-step h2:focus { outline: none; }
+
+    /* Typography */
+    .qz-eyebrow { margin: 0 0 8px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--copper); }
+    .qz-h1 { margin: 0 0 18px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 6.6vw, 34px); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+    .qz-h1 em, .qz-h2 em { font-style: italic; color: var(--copper); }
+    .qz-h2 { margin: 0 0 16px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.25; text-wrap: balance; }
+    .qz-left { text-align: left; margin-top: 28px; }
+    .qz-q { margin: 26px 0 8px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.25; text-wrap: balance; }
+    .qz-q-lg { font-size: clamp(24px, 6vw, 30px); margin-top: 8px; }
+    .qz-sub { margin: -6px 0 0; text-align: center; font-weight: 600; font-size: 15px; color: var(--copper-dark); }
+    .qz-hint { margin: 0 0 16px; text-align: center; font-size: 14px; color: var(--muted); }
+    .qz-p { margin: 0 0 14px; font-size: 16.5px; color: var(--ink-soft); }
+    .qz-p strong { color: var(--ink); }
+    .qz-center { text-align: center; }
+    .qz-muted { font-size: 13px; color: var(--muted); }
+
+    /* Images */
+    .qz-img { position: relative; overflow: hidden; border-radius: var(--radius); background: linear-gradient(135deg, #EFE4D6, #F7F0E7 55%, #E4ECF1); }
+    .qz-img img { width: 100%; height: 100%; object-fit: cover; }
+    .qz-img.is-missing::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.6), transparent 60%); }
+    .qz-img-hero { aspect-ratio: 3 / 2; margin: 0 0 20px; box-shadow: var(--shadow); }
+    .qz-img-wide { aspect-ratio: 3 / 2; margin: 4px 0 18px; }
+    .qz-img-lead { aspect-ratio: 16 / 9; margin-bottom: 18px; }
+    .qz-img-soft { aspect-ratio: 16 / 10; }
+    .qz-img-sq { aspect-ratio: 1; }
+    .qz-img-offer { aspect-ratio: 4 / 3; border-radius: 12px; margin-bottom: 14px; }
+
+    /* Options */
+    .qz-opts { display: grid; gap: 10px; margin-top: 14px; }
+    .qz-opts-age { grid-template-columns: 1fr 1fr; }
+    .qz-opts-age .qz-opt:last-child { grid-column: 1 / -1; }
+    .qz-opt {
+      display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 14px 16px;
+      text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer;
+      font-size: 16px; font-weight: 600; line-height: 1.3; box-shadow: 0 1px 2px rgba(31, 42, 58, .03);
+      transition: border-color .18s, background-color .18s, transform .12s, box-shadow .18s; -webkit-tap-highlight-color: transparent;
+    }
+    .qz-opt:hover { border-color: #D3BFA9; }
+    .qz-opt:active { transform: scale(.985); }
+    .qz-opt:focus-visible, .qz-imgopt:focus-visible, .qz-btn:focus-visible { outline: 3px solid rgba(184, 119, 74, .35); outline-offset: 2px; }
+    .qz-opt.is-on { border-color: var(--copper); background: var(--copper-tint); box-shadow: 0 0 0 1px var(--copper) inset; }
+    .qz-opt-ic { font-size: 22px; width: 28px; text-align: center; flex: 0 0 28px; }
+    .qz-opt-text { flex: 1; }
+    .qz-opt-mark { width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; border: 1.5px solid #CFC2B3; display: grid; place-items: center; color: #fff; transition: all .18s; }
+    .qz-opt.is-multi .qz-opt-mark { border-radius: 6px; }
+    .qz-opt.is-on .qz-opt-mark { background: var(--copper); border-color: var(--copper); }
+    .qz-opt:not(.is-multi) .qz-opt-mark::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .18s; }
+    .qz-opt:not(.is-multi).is-on .qz-opt-mark::after { transform: scale(1); }
+    .qz-opts-age .qz-opt { justify-content: center; text-align: center; font-size: 17px; }
+    .qz-opts-age .qz-opt-mark { display: none; }
+
+    .qz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+    .qz-imgopt { padding: 0; border: 2px solid transparent; border-radius: 16px; background: #fff; cursor: pointer; overflow: hidden; box-shadow: var(--shadow); text-align: left; transition: border-color .18s, transform .12s; -webkit-tap-highlight-color: transparent; }
+    .qz-imgopt .qz-img { border-radius: 0; }
+    .qz-imgopt:active { transform: scale(.98); }
+    .qz-imgopt.is-on { border-color: var(--copper); }
+    .qz-imgopt-label { display: flex; flex-direction: column; padding: 10px 12px 12px; }
+    .qz-imgopt-label b { font-size: 15px; }
+    .qz-imgopt-label small { font-size: 13px; color: var(--muted); }
+
+    /* Cards & content blocks */
+    .qz-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 20px; }
+    .qz-chart svg { width: 100%; height: auto; }
+    .qz-draw { stroke-dasharray: 400; stroke-dashoffset: 400; animation: qz-draw 1.6s .2s ease-out forwards; }
+    @keyframes qz-draw { to { stroke-dashoffset: 0; } }
+    .qz-caption { margin: 6px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+    .qz-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+    .qz-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; color: var(--ink-soft); }
+    .qz-list li svg, .qz-gift-row svg, .qz-compare .is-good svg { flex: 0 0 auto; margin-top: 3px; color: var(--green); }
+    .qz-list li strong { color: var(--ink); }
+    .qz-list-tight { gap: 7px; }
+    .qz-callout { display: flex; gap: 12px; align-items: center; background: var(--copper-tint); border-radius: 14px; padding: 14px 16px; font-weight: 600; font-size: 15px; }
+    .qz-callout-ic { font-size: 20px; white-space: nowrap; }
+    .qz-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .qz-duo figure { margin: 0; }
+    .qz-duo figcaption { display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--red); }
+    .qz-duo figcaption.is-good { color: var(--green); }
+    .qz-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 18px; }
+    .qz-stats div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-align: center; }
+    .qz-stats div:last-child { border-color: var(--copper); background: var(--copper-tint); }
+    .qz-stats strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; }
+    .qz-stats span { font-size: 13px; color: var(--muted); }
+
+    .qz-compare { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 18px; box-shadow: var(--shadow); }
+    .qz-compare-head, .qz-compare-row { display: grid; grid-template-columns: 1fr 1.15fr; }
+    .qz-compare-head span { padding: 11px 14px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .qz-compare-head span:last-child { background: var(--ink); color: #fff; }
+    .qz-compare-row span { display: flex; gap: 8px; align-items: flex-start; padding: 13px 14px; font-size: 14px; line-height: 1.35; border-top: 1px solid var(--line); }
+    .qz-compare-row .is-bad { color: var(--muted); }
+    .qz-compare-row .is-bad svg { flex: 0 0 auto; margin-top: 3px; color: var(--red); }
+    .qz-compare-row .is-good { background: #FCF8F3; font-weight: 600; }
+
+    .qz-pledge-ic { font-size: 44px; text-align: center; margin: 12px 0 8px; }
+
+    /* Loader */
+    .qz-loader { text-align: center; padding-top: 24px; }
+    .qz-ring { position: relative; width: 132px; height: 132px; margin: 0 auto 22px; }
+    .qz-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .qz-ring circle { fill: none; stroke-width: 8; }
+    .qz-ring-bg { stroke: var(--line); }
+    .qz-ring-fg { stroke: var(--copper); stroke-linecap: round; }
+    .qz-ring span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 30px; font-variant-numeric: tabular-nums; }
+    .qz-tasks { list-style: none; padding: 0; margin: 0 auto; max-width: 380px; text-align: left; display: grid; gap: 10px; }
+    .qz-tasks li { position: relative; padding: 12px 14px 12px 44px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 14.5px; color: var(--muted); opacity: .55; transition: opacity .3s, color .3s; }
+    .qz-tasks li::before { content: ''; position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; border: 2px solid var(--line); }
+    .qz-tasks li.active { opacity: 1; color: var(--ink); }
+    .qz-tasks li.active::before { border-color: var(--copper); border-top-color: transparent; animation: qz-spin .8s linear infinite; }
+    .qz-tasks li.done { opacity: 1; color: var(--ink); }
+    .qz-tasks li.done::before { border-color: var(--green); background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; animation: none; }
+    @keyframes qz-spin { to { transform: rotate(360deg); } }
+    .qz-gift { font-size: 56px; margin: 18px 0 10px; animation: qz-bounce 1.2s ease-in-out infinite; }
+    @keyframes qz-bounce { 50% { transform: translateY(-8px) rotate(-4deg); } }
+    .qz-bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 8px auto 12px; max-width: 360px; }
+    .qz-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--copper), #D9A178); border-radius: 99px; transition: width 2.5s cubic-bezier(.3, .1, .3, 1); }
+
+    /* Result */
+    .qz-pill { display: flex; width: max-content; max-width: 100%; margin: 0 auto 14px; align-items: center; gap: 7px; padding: 6px 14px 6px 10px; border-radius: 99px; background: var(--green-tint); color: var(--green); font-size: 13.5px; font-weight: 700; }
+    .qz-profile { padding: 6px 18px; }
+    .qz-meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 14px 0 10px; }
+    .qz-meter span { height: 8px; border-radius: 99px; background: var(--line); }
+    .qz-meter span.on { background: linear-gradient(90deg, #D9A178, var(--copper)); }
+    .qz-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+    .qz-row span { color: var(--muted); flex: 0 0 auto; }
+    .qz-row strong { text-align: right; font-weight: 600; }
+    .qz-good { color: var(--green); }
+    .qz-timeline { list-style: none; margin: 0 0 22px; padding: 0 0 0 18px; border-left: 2px solid var(--line); display: grid; gap: 16px; }
+    .qz-timeline li { position: relative; display: flex; flex-direction: column; gap: 2px; }
+    .qz-timeline li::before { content: ''; position: absolute; left: -25px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--cream); border: 2px solid var(--copper); }
+    .qz-timeline b { font-size: 14px; color: var(--copper-dark); }
+    .qz-timeline span { font-size: 15px; color: var(--ink-soft); }
+    .qz-quote { margin: 0 0 12px; padding: 18px; background: var(--sand); border-radius: var(--radius); }
+    .qz-quote p { margin: 6px 0 8px; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.45; }
+    .qz-quote cite { font-style: normal; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .qz-stars { color: #E0A73A; letter-spacing: 2px; }
+
+    /* Offer */
+    .qz-offer { background: #fff; border: 1.5px solid var(--copper); border-radius: 20px; padding: 14px; box-shadow: 0 10px 40px rgba(184, 119, 74, .14); margin-bottom: 14px; }
+    .qz-rating { font-size: 13.5px; font-weight: 600; color: var(--ink-soft); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    .qz-gifts { background: var(--copper-tint); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+    .qz-gifts-title { margin: 0 0 8px; font-weight: 700; font-size: 14.5px; }
+    .qz-gift-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 4px 0; }
+    .qz-gift-row span:first-child { display: flex; gap: 7px; }
+    .qz-gift-row span:last-child { white-space: nowrap; }
+    .qz-gift-row s { color: var(--muted); }
+    .qz-gift-row b { color: var(--green); }
+    .qz-price { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 4px 2px 14px; }
+    .qz-price strong { white-space: nowrap; }
+    .qz-price span { font-size: 14px; color: var(--muted); }
+    .qz-price strong { font-family: var(--serif); font-weight: 600; font-size: 26px; }
+    .qz-price small { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--muted); }
+    .qz-trust { display: grid; gap: 8px; margin-top: 14px; font-size: 13.5px; color: var(--ink-soft); }
+    .qz-trust span { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .qz-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px; padding: 14px 20px;
+      border: 0; border-radius: 14px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 700;
+      text-decoration: none; cursor: pointer; transition: background .18s, transform .12s, opacity .18s; -webkit-tap-highlight-color: transparent;
+    }
+    .qz-btn:hover { background: #2B3A50; }
+    .qz-btn:active { transform: scale(.985); }
+    .qz-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .qz-btn-big { background: var(--copper); font-size: 18px; box-shadow: 0 6px 18px rgba(184, 119, 74, .35); }
+    .qz-btn-big:hover { background: var(--copper-dark); }
+    .qz-cta-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--cream) 70%, rgba(251, 247, 241, 0)); }
+    .qz-cta-bar .qz-btn { max-width: 528px; margin: 0 auto; box-shadow: 0 8px 24px rgba(31, 42, 58, .18); }
+    body.is-final .qz-cta-bar .qz-btn { background: var(--copper); }
+
+    .qz-footer { max-width: 560px; margin: 0 auto; padding: 0 16px 110px; font-size: 11.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+    .qz-footer a { color: inherit; }
+
+    @media (min-width: 720px) {
+      .qz-main { padding-top: 36px; }
+      .qz-opts:not(.qz-opts-age) .qz-opt { min-height: 60px; }
+      .qz-grid { gap: 16px; }
+    }
+    @media (max-width: 360px) {
+      .qz-opt { font-size: 15px; padding: 12px 14px; }
+      .qz-compare-row span { font-size: 13px; padding: 11px 10px; }
+      .qz-logo { font-size: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</body>
+</html>

@@ -1,6 +1,12 @@
-const PIXEL_ID = process.env.META_PIXEL_ID || '2159506951617229';
+const PIXEL_ID = process.env.META_PIXEL_ID || '2206226816602641';
 const ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN;
 const GRAPH_API_VERSION = process.env.META_GRAPH_API_VERSION || 'v23.0';
+const ALLOWED_HOSTS = new Set([
+  'gesundheitshorizont.de',
+  'www.gesundheitshorizont.de',
+  'auramio.de',
+  'www.auramio.de'
+]);
 const ALLOWED_EVENTS = new Set([
   'PageView',
   'ViewContent',
@@ -42,8 +48,7 @@ function cleanCustomData(value) {
 function isTrustedEventUrl(value) {
   try {
     var url = new URL(value);
-    return url.protocol === 'https:' &&
-      (url.hostname === 'gesundheitshorizont.de' || url.hostname === 'www.gesundheitshorizont.de');
+    return url.protocol === 'https:' && ALLOWED_HOSTS.has(url.hostname);
   } catch (_error) {
     return false;
   }

@@ -1,0 +1,10 @@
+---
+// Green full-width button. Use inside a JournalLayout article.
+interface Props {
+  href: string;
+  text: string;
+}
+const { href, text } = Astro.props;
+---
+
+<a class="cta" data-cta href={href}>{text}</a>

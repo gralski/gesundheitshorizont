@@ -1,0 +1,27 @@
+---
+// Two portrait images (3:4) side by side, like the hero of the journal layout.
+// Each side takes an image or a .mp4 loop; without src a placeholder is shown.
+interface Side {
+  src?: string;
+  alt?: string;
+  label?: string;
+}
+interface Props {
+  left: Side;
+  right: Side;
+}
+const { left, right } = Astro.props;
+const isVideo = (src?: string) => !!src && /\.(mp4|webm)$/i.test(src);
+---
+
+<div class="phgrid">
+  {[left, right].map((side) =>
+    isVideo(side.src) ? (
+      <video class="half-img" src={side.src} autoplay muted loop playsinline preload="metadata" aria-label={side.alt ?? side.label}></video>
+    ) : side.src ? (
+      <img class="half-img" src={side.src} alt={side.alt ?? side.label ?? ''} loading="lazy" />
+    ) : (
+      <div class="ph ph--34">{side.label ?? 'Bild'}</div>
+    )
+  )}
+</div>
