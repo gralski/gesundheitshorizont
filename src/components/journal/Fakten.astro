@@ -1,0 +1,16 @@
+---
+// Row of big numbers with a short label each, e.g. "30 %" / "Kollagenverlust in 5 Jahren".
+interface Props {
+  items: { value: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="facts" style={`--n:${items.length}`}>
+  {items.map((f) => (
+    <div class="fact">
+      <span class="fact__v">{f.value}</span>
+      <span class="fact__l">{f.label}</span>
+    </div>
+  ))}
+</div>

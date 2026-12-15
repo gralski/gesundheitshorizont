@@ -1,0 +1,20 @@
+---
+// Customer quote. Only use real statements you have permission to publish.
+interface Props {
+  name: string;
+  /** e.g. "52 Jahre, aus Hamburg" */
+  meta?: string;
+  avatar?: string;
+}
+const { name, meta, avatar } = Astro.props;
+const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('');
+---
+
+<figure class="quote">
+  <span class="stars" aria-hidden="true">★★★★★</span>
+  <blockquote><slot /></blockquote>
+  <figcaption>
+    {avatar ? <img class="av" src={avatar} alt="" loading="lazy" /> : <span class="av">{initials}</span>}
+    <span><b>{name}</b>{meta && <>, {meta}</>}</span>
+  </figcaption>
+</figure>

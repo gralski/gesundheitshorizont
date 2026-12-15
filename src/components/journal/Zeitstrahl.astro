@@ -1,0 +1,17 @@
+---
+// Vertical timeline. `text` allows HTML (e.g. <strong>).
+interface Props {
+  steps: { label: string; title: string; text: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="tl">
+  {steps.map((s) => (
+    <li class="tl__step">
+      <span class="tl__label">{s.label}</span>
+      <p class="tl__title">{s.title}</p>
+      <p class="tl__text" set:html={s.text} />
+    </li>
+  ))}
+</ol>
