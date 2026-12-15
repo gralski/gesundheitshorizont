@@ -4,6 +4,7 @@
 import JournalLayout from '../../layouts/JournalLayout.astro';
 import Kopf from '../../components/journal/Kopf.astro';
 import Bild from '../../components/journal/Bild.astro';
+import BildPaar from '../../components/journal/BildPaar.astro';
 import Cta from '../../components/journal/Cta.astro';
 import Angebot from '../../components/journal/Angebot.astro';
 import Infobox from '../../components/journal/Infobox.astro';
@@ -83,7 +84,10 @@ const faq = [
     author="Dr. rer. nat. M. Bergmann"
     date="today"
   >
-    <Bild src="/images/advertorial-v3/frau-vor-spiegel.webp" alt="Frau um die 50 betrachtet ihr Gesicht im Badezimmerspiegel" />
+    <BildPaar
+      left={{ src: '/images/kollagen-knick/kollagen-hero-links.mp4', alt: 'Frau um die 50 betastet ihre Falten vor dem Badezimmerspiegel' }}
+      right={{ src: '/images/kollagen-knick/kollagen-hero-rechts.mp4', alt: 'Dieselbe Frau lächelt und hält eine Kapseldose mit unkenntlichem Etikett' }}
+    />
   </Kopf>
 
   <!-- ARTIKEL START -->
