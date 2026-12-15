@@ -1,0 +1,35 @@
+---
+// Yellow offer box with the animated striped bar, trust seals and a CTA.
+// Put the offer text in the slot; <span class="upd">…</span> makes text red and bold,
+// <span data-date="today"></span> shows the current date.
+interface Props {
+  href: string;
+  cta: string;
+  /** Four short trust labels. Give an image per seal or an emoji/symbol icon. */
+  seals?: { label: string; image?: string; icon?: string }[];
+}
+const {
+  href,
+  cta,
+  seals = [
+    { label: 'Geld-zurück-Garantie', icon: '✓' },
+    { label: 'Sichere Bezahlung', icon: '🔒' },
+    { label: 'Einfache Rückgabe', icon: '↺' },
+    { label: 'Schneller Versand', icon: '🚚' },
+  ],
+} = Astro.props;
+---
+
+<div class="offer">
+  <div class="offer__bar" aria-hidden="true"></div>
+  <div class="offer__txt"><slot /></div>
+  <div class="offer__seals">
+    {seals.map((s) => (
+      <div class="seal">
+        {s.image ? <img src={s.image} alt="" loading="lazy" /> : <div class="seal__icon" aria-hidden="true">{s.icon ?? '✓'}</div>}
+        <span>{s.label}</span>
+      </div>
+    ))}
+    <a class="cta" data-cta href={href}>{cta}</a>
+  </div>
+</div>

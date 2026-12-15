@@ -1,0 +1,453 @@
+---
+// Journal-style advertorial: masthead, article column + sticky sidebar, offer box,
+// Facebook-style comments, disclaimer and a sticky CTA bar. Standalone page (no site
+// header/footer). Put the article body in the default slot; use the components in
+// src/components/journal/ for CTA buttons, images, reviews and the offer box.
+
+export interface JournalComment {
+  name: string;
+  text: string;
+  /** e.g. "39 Min." */
+  time: string;
+  likes?: number;
+  /** Avatar image path. Without one, the initials are shown. */
+  avatar?: string;
+  /** Optional photo under the comment text. */
+  photo?: string;
+  /** Indent as a reply to the comment above. */
+  reply?: boolean;
+}
+
+export interface JournalRating {
+  /** e.g. "4,8" */
+  value: string;
+  /** e.g. "12.480" */
+  count: string;
+  /** Share of 5 to 1 star ratings in percent, e.g. [84, 13, 3, 0, 0]. */
+  distribution: [number, number, number, number, number];
+  /** Optional per-feature scores, e.g. [{ label: 'Wirkung', value: '4,8' }]. */
+  features?: { label: string; value: string }[];
+}
+
+interface Props {
+  title: string;
+  description: string;
+  /** Logo text in the dark masthead. */
+  masthead: string;
+  /** Pill on the right of the masthead. Empty string hides it. */
+  trending?: string;
+  /** Breadcrumb above the headline. */
+  breadcrumb: string;
+  /** Advertising label, required for advertorials in Germany (UWG). */
+  adLabel?: string;
+  ctaUrl: string;
+  /** Text of the fixed button at the bottom of the screen. */
+  stickyCta: string;
+  sidebar: {
+    headline: string;
+    image?: string;
+    imageAlt?: string;
+    cta: string;
+  };
+  rating?: JournalRating;
+  comments?: JournalComment[];
+  disclaimer?: string[];
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  masthead,
+  trending = '',
+  breadcrumb,
+  adLabel = 'Anzeige',
+  ctaUrl,
+  stickyCta,
+  sidebar,
+  rating,
+  comments = [],
+  disclaimer = [],
+  ogImage,
+} = Astro.props;
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('');
+
+const starLabels = ['5 Sterne', '4 Sterne', '3 Sterne', '2 Sterne', '1 Stern'];
+---
+
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Meta Pixel Code -->
+  <script is:inline>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2206226816602641');
+  </script>
+  <script is:inline src="/js/meta-tracker.js"></script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=2206226816602641&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <!-- Microsoft Clarity -->
+  <script is:inline>
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ve5i1dxhd4");
+  </script>
+
+  <!-- Google Analytics 4 -->
+  <script is:inline src="https://www.googletagmanager.com/gtag/js?id=G-TN4L5T7MFY" async></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TN4L5T7MFY');
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/images/gesofav.png" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta property="og:locale" content="de_DE" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Montserrat:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="adv-root">
+    <header class="mast">
+      <div class="mast__in">
+        <div class="mast__logo">{masthead}</div>
+        {trending && (
+          <span class="mast__trend"><span class="dot"></span><span>{trending}</span></span>
+        )}
+      </div>
+    </header>
+
+    <div class="wrap">
+      <main class="article">
+        <div class="crumb">
+          <span class="crumb__mark"></span>
+          <span class="crumb__path">{breadcrumb}</span>
+          {adLabel && <span class="crumb__ad">{adLabel}</span>}
+        </div>
+
+        <slot />
+
+        {rating && (
+          <div class="cr-inline">
+            <div class="cr">
+              <p class="cr__h">Kundenbewertungen</p>
+              <div class="cr__score"><span class="stars">★★★★★</span><span>{rating.value} von 5</span></div>
+              <p class="cr__n">{rating.count} Bewertungen</p>
+              {rating.distribution.map((pct, i) => (
+                <div class="cr__row"><span>{starLabels[i]}</span><span class="cr__bar"><b style={`width:${pct}%`}></b></span><span>{pct}%</span></div>
+              ))}
+              {rating.features && rating.features.length > 0 && (
+                <>
+                  <p class="cr__feat">Nach Merkmal</p>
+                  {rating.features.map((f) => (
+                    <div class="cr__f"><span>{f.label}</span><span><span class="stars">★★★★★</span> {f.value}</span></div>
+                  ))}
+                </>
+              )}
+            </div>
+          </div>
+        )}
+
+        {comments.length > 0 && (
+          <section class="cm" aria-label="Kommentare">
+            <p class="cm__h">Kommentare</p>
+            <div class="cm__input">Kommentar schreiben …</div>
+            {comments.map((c) => (
+              <div class:list={['c', { 'c--reply': c.reply }]}>
+                {c.avatar ? (
+                  <img class="av" src={c.avatar} alt="" loading="lazy" />
+                ) : (
+                  <div class="av">{initials(c.name)}</div>
+                )}
+                <div>
+                  <div class="c__name">{c.name}</div>
+                  <div class="c__text">{c.text}</div>
+                  {c.photo && <div class="c__photo"><img src={c.photo} alt="" loading="lazy" /></div>}
+                  <div class="c__meta"><span>Gefällt mir</span> · <span>Antworten</span>{c.likes ? ` · 👍 ${c.likes}` : ''} · {c.time}</div>
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {disclaimer.length > 0 && (
+          <div class="disc">
+            {disclaimer.map((p) => <p>{p}</p>)}
+          </div>
+        )}
+      </main>
+
+      <aside class="side">
+        <div class="side__sticky">
+          <p class="side__h">{sidebar.headline}</p>
+          {sidebar.image ? (
+            <img class="side-img" src={sidebar.image} alt={sidebar.imageAlt ?? ''} loading="lazy" />
+          ) : (
+            <div class="ph ph--sq">Produktbild</div>
+          )}
+          <a class="side__cta" data-cta href={ctaUrl}>{sidebar.cta}</a>
+          {rating && (
+            <div class="cr">
+              <p class="cr__h">Kundenbewertungen</p>
+              <div class="cr__score"><span class="stars">★★★★★</span><span>{rating.value} von 5</span></div>
+              <p class="cr__n">{rating.count} Bewertungen</p>
+              {rating.distribution.map((pct, i) => (
+                <div class="cr__row"><span>{starLabels[i].replace(' Sterne', ' St.').replace(' Stern', ' St.')}</span><span class="cr__bar"><b style={`width:${pct}%`}></b></span><span>{pct}%</span></div>
+              ))}
+              {rating.features && rating.features.length > 0 && (
+                <>
+                  <p class="cr__feat">Nach Merkmal</p>
+                  {rating.features.map((f) => (
+                    <div class="cr__f"><span>{f.label}</span><span><span class="stars">★★★★★</span> {f.value}</span></div>
+                  ))}
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </aside>
+    </div>
+
+    <div class="sticky" id="sticky"><a data-cta href={ctaUrl}>{stickyCta}</a></div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      // Keep "today" dates fresh on cached pages.
+      var today = new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.querySelectorAll('[data-date="today"]').forEach(function (el) { el.textContent = today; });
+
+      // Sticky CTA: appears once the reader scrolls past #sticky-trigger (or 900px if the
+      // page has none) and steps aside while the offer box is on screen.
+      var bar = document.getElementById('sticky');
+      if (!bar) return;
+      bar.classList.add('is-ready');
+      var trigger = document.getElementById('sticky-trigger');
+      var offers = document.querySelectorAll('#adv-root .offer');
+      function inView(el) {
+        var r = el.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      }
+      function update() {
+        var past = trigger ? trigger.getBoundingClientRect().top < 0 : window.scrollY > 900;
+        var offerVisible = Array.prototype.some.call(offers, inView);
+        bar.classList.toggle('is-on', past && !offerVisible);
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  html, body { margin: 0; padding: 0; }
+  body { background: #f3f4f6; padding-bottom: 82px; }
+
+  #adv-root {
+    --masthead: #00465a;
+    --page: #f3f4f6;
+    --crumb: #457584;
+    --crumb-mark: #1f7a93;
+    --ink: #2b2b2b;
+    --body: #2f2f2f;
+    --green: #47901a;
+    --green-hover: #019e3f;
+    --hl: #ffbf00;
+    --red: #ff0000;
+    --gold: #ffa41c;
+    --verified: #c45500;
+    --fb-name: #3b5998;
+    --fb-link: #627aad;
+    --muted: #7f7f7f;
+    --line: #e3e5e8;
+    --ph: #d9dde2;
+    --ph-ink: #5b6570;
+  }
+  #adv-root, #adv-root * { box-sizing: border-box; }
+  #adv-root { background: var(--page); color: var(--body); font: 400 18px/1.6 "Open Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #adv-root img { display: block; max-width: 100%; height: auto; border: 0; }
+  #adv-root a { color: inherit; }
+
+  /* masthead */
+  #adv-root .mast { background: var(--masthead); padding: 12px 16px; }
+  #adv-root .mast__in { max-width: 870px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; }
+  #adv-root .mast__trend { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 12px; background: #fff3c4; color: #5a4300; font: 700 13px/1 Montserrat, sans-serif; }
+  #adv-root .dot { width: 8px; height: 8px; border-radius: 50%; background: #e02424; position: relative; flex: none; }
+  #adv-root .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #e02424; animation: adv-pulse 1.6s ease-out infinite; }
+  @keyframes adv-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+  #adv-root .mast__logo { font: 700 26px/1.2 Alegreya, serif; color: #fff; letter-spacing: .2px; }
+  @media (max-width: 520px) {
+    #adv-root .mast { padding: 10px 14px 12px; }
+    #adv-root .mast__logo { font-size: 24px; letter-spacing: 0; flex: 0 0 100%; }
+    #adv-root .mast__trend { font-size: 12px; padding: 5px 10px; }
+    #adv-root .dot { width: 7px; height: 7px; }
+    #adv-root .mast__in { gap: 7px 8px; }
+  }
+
+  /* layout: article + sidebar */
+  #adv-root .wrap { max-width: 870px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 14px; align-items: start; }
+  #adv-root .article { background: #fff; padding: 18px 24px 40px; min-width: 0; }
+  #adv-root .side { background: #fff; padding: 16px 14px; align-self: stretch; min-width: 0; }
+  #adv-root .side__sticky { position: sticky; top: 14px; }
+  @media (max-width: 860px) {
+    #adv-root .wrap { grid-template-columns: 1fr; gap: 0; }
+    #adv-root .article { padding: 14px 16px 32px; }
+    #adv-root .side { display: none; }
+  }
+
+  /* article head */
+  #adv-root .crumb { display: flex; align-items: center; gap: 10px; font: 600 13px/1.4 Poppins, sans-serif; color: var(--crumb); margin: 4px 0 10px; }
+  #adv-root .crumb__mark { width: 16px; height: 16px; background: var(--crumb-mark); flex: none; }
+  #adv-root .crumb__ad { margin-left: auto; font: 600 11px/1 "Open Sans", sans-serif; text-transform: uppercase; letter-spacing: .6px; color: #8a8f96; border: 1px solid #d3d6db; border-radius: 3px; padding: 3px 6px; }
+  #adv-root h1 { font: 700 34px/1.22 Montserrat, sans-serif; color: var(--ink); margin: 0 0 14px; letter-spacing: -.2px; }
+  #adv-root .sub { font: 600 18px/1.55 Montserrat, sans-serif; color: var(--body); margin: 0 0 12px; }
+  #adv-root .y { background: var(--hl); padding: 0 2px; }
+  #adv-root .r { color: var(--red); }
+  #adv-root .rating { display: flex; align-items: center; gap: 8px; font: 700 15px/1 Montserrat, sans-serif; color: #007185; margin: 0 0 16px; }
+  #adv-root .stars { color: var(--gold); letter-spacing: 1px; font-size: 17px; }
+  #adv-root .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 14px 0 18px; font: 400 15px/1.4 "Open Sans", sans-serif; color: #575757; }
+  #adv-root .byline b { font: 700 16px/1.4 Montserrat, sans-serif; color: #313131; }
+  #adv-root .tick { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #1d9bf0; color: #fff; font-size: 10px; vertical-align: -2px; margin-left: 3px; }
+  @media (max-width: 860px) { #adv-root h1 { font-size: 26px; } #adv-root .sub { font-size: 17px; } }
+
+  /* body copy */
+  #adv-root .article p { margin: 0 0 16px; }
+  #adv-root .article h2 { font: 700 25px/1.3 Montserrat, sans-serif; color: var(--ink); margin: 34px 0 14px; }
+  #adv-root .article h3 { font: 700 20px/1.35 Montserrat, sans-serif; color: var(--ink); margin: 26px 0 10px; }
+  #adv-root .article ul, #adv-root .article ol { margin: 0 0 16px; padding-left: 24px; }
+  #adv-root .article li { margin: 0 0 8px; }
+  #adv-root .article strong { font-weight: 700; }
+  #adv-root .article blockquote { margin: 0 0 16px; padding: 4px 0 4px 16px; border-left: 4px solid var(--crumb-mark); font-style: italic; }
+  @media (max-width: 860px) { #adv-root .article h2 { font-size: 22px; } }
+
+  /* images */
+  #adv-root .ph { background: var(--ph); color: var(--ph-ink); display: flex; align-items: center; justify-content: center; text-align: center; font: 600 14px/1.4 Montserrat, sans-serif; padding: 12px; border-radius: 6px; margin: 0 0 16px; }
+  #adv-root .ph--wide { aspect-ratio: 3/2; }
+  #adv-root .ph--sq { aspect-ratio: 1/1; }
+  #adv-root .ph--34 { aspect-ratio: 3/4; }
+  #adv-root img.slot { width: 100%; height: auto; border-radius: 6px; margin: 0 0 16px; }
+  #adv-root .phgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 16px; }
+  #adv-root .phgrid .ph { margin: 0; }
+  #adv-root .half-img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; background: #e9edf0; }
+  #adv-root .caption { font: 400 14px/1.45 "Open Sans", sans-serif; color: #6b7178; margin: -8px 0 16px; }
+
+  /* CTA buttons */
+  #adv-root .cta { display: block; text-align: center; background: var(--green); color: #f6f9fe; text-decoration: none; font: 700 22px/1.3 Montserrat, sans-serif; padding: 16px 20px; border-radius: 4px; margin: 26px 0; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  #adv-root .cta:hover { background: var(--green-hover); }
+  @media (max-width: 860px) { #adv-root .cta { font-size: 20px; } }
+
+  /* reviews */
+  #adv-root .rev { margin: 24px 0; }
+  #adv-root .rev__who { display: flex; align-items: center; gap: 10px; font: 400 17px/1.4 Montserrat, sans-serif; color: #212529; margin-bottom: 6px; }
+  #adv-root .av { width: 44px; height: 44px; border-radius: 50%; background: var(--ph); color: var(--ph-ink); display: flex; align-items: center; justify-content: center; font: 700 13px/1 Montserrat, sans-serif; flex: none; }
+  #adv-root img.av { object-fit: cover; background: none; }
+  #adv-root .rev__title { display: flex; align-items: baseline; gap: 10px; font: 700 19px/1.4 Montserrat, sans-serif; color: #212529; }
+  #adv-root .rev__title .stars { font-size: 18px; }
+  #adv-root .article .rev__when { font-size: 16px; color: #333; margin: 2px 0 0; }
+  #adv-root .article .rev__ver { font: 700 18px/1.5 "Open Sans", sans-serif; color: var(--verified); margin: 0 0 6px; }
+  #adv-root .article .rev p:last-child { margin: 0; }
+
+  /* as seen in */
+  #adv-root .seen { text-align: center; margin: 30px 0; }
+  #adv-root .article .seen__h { font: 700 18px/1.3 "Open Sans", sans-serif; color: #303030; margin: 0 0 10px; letter-spacing: .5px; }
+  #adv-root .seen img { margin: 0 auto; }
+
+  /* offer box */
+  #adv-root .offer { background: #fefbd7; margin: 32px 0 28px; overflow: hidden; }
+  #adv-root .offer__bar { height: 10px; background: repeating-linear-gradient(-45deg, #3f8fd0 0 12px, #8cc3ee 12px 24px); background-size: 34px 100%; animation: adv-offer-bar 1s linear infinite; }
+  @keyframes adv-offer-bar { from { background-position: 0 0; } to { background-position: 34px 0; } }
+  @media (prefers-reduced-motion: reduce) { #adv-root .offer__bar, #adv-root .dot::after { animation: none; } }
+  #adv-root .offer__txt { padding: 20px 20px 6px; }
+  #adv-root .upd { color: var(--red); font-weight: 700; }
+  #adv-root .offer__seals { background: #fdf6b2; padding: 22px 16px 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 10px; text-align: center; }
+  #adv-root .seal__icon { width: 72px; height: 72px; margin: 0 auto 8px; border-radius: 50%; background: #fff; border: 3px solid var(--green); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  #adv-root .seal img { width: 96px; height: 96px; margin: 0 auto 8px; }
+  #adv-root .seal span { display: block; font: 400 15px/1.35 "Open Sans", sans-serif; color: #222; }
+  #adv-root .offer__seals .cta { grid-column: 1 / -1; margin: 8px 0 0; }
+  @media (max-width: 620px) { #adv-root .offer__seals { grid-template-columns: 1fr 1fr; } }
+
+  /* rating box: inline copy only on mobile, where the sidebar is hidden */
+  #adv-root .cr-inline { display: none; background: var(--page); padding: 20px 12px; margin: 0 0 24px; }
+  #adv-root .cr-inline .cr { background: #fff; margin: 0; }
+  @media (max-width: 860px) { #adv-root .cr-inline { display: block; } }
+
+  /* comments */
+  #adv-root .cm { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; font-family: Roboto, sans-serif; }
+  #adv-root .article .cm__h { font: 700 16px/1 "Open Sans", sans-serif; color: #303030; margin: 0 0 12px; }
+  #adv-root .cm__input { border: 1px solid #d3d6db; border-radius: 3px; padding: 10px 12px; color: rgba(0,0,0,.43); font: 400 14px/1.5 "Open Sans", sans-serif; margin-bottom: 18px; }
+  #adv-root .c { display: grid; grid-template-columns: 44px 1fr; gap: 10px; margin: 0 0 16px; }
+  #adv-root .c .av { border-radius: 4px; }
+  #adv-root .c--reply { margin-left: 54px; }
+  #adv-root .c__name { font: 700 14px/1.3 Roboto, sans-serif; color: var(--fb-name); }
+  #adv-root .c__text { font: 400 14px/1.5 Roboto, sans-serif; color: #000; margin: 2px 0 4px; }
+  #adv-root .c__meta { font: 400 12px/1.4 Roboto, sans-serif; color: var(--muted); }
+  #adv-root .c__meta span { color: var(--fb-link); }
+  #adv-root .c__photo { margin: 6px 0; max-width: 240px; }
+  #adv-root .c__photo img { width: 100%; border-radius: 4px; }
+
+  /* sidebar */
+  #adv-root .side__h { font: 700 21px/1.25 Montserrat, sans-serif; color: #3d9be9; text-align: center; margin: 4px 0 12px; overflow-wrap: break-word; hyphens: auto; }
+  #adv-root .side-img { width: 100%; height: auto; margin: 0 0 12px; }
+  #adv-root .side .ph { font-size: 12px; margin-bottom: 12px; }
+  #adv-root .side__cta { display: block; text-align: center; background: var(--green); color: #fff; text-decoration: none; font: 700 18px/1.25 Montserrat, sans-serif; padding: 14px 10px; border-radius: 5px; margin: 0 0 18px; text-transform: uppercase; }
+  #adv-root .side__cta:hover { background: var(--green-hover); }
+  #adv-root .cr { border: 1px solid var(--line); border-radius: 6px; padding: 14px 12px; margin-top: 10px; font-family: Montserrat, sans-serif; }
+  #adv-root .cr p { margin: 0; }
+  #adv-root .cr .cr__h { font: 700 16px/1.2 Montserrat, sans-serif; color: #333; text-align: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin: 0 0 12px; }
+  #adv-root .cr__score { display: flex; justify-content: space-between; align-items: center; font: 700 16px/1 Montserrat, sans-serif; color: #333; }
+  #adv-root .cr .cr__n { font: 700 14px/1.6 Montserrat, sans-serif; color: #bbb; margin: 6px 0 10px; }
+  #adv-root .cr__row { display: grid; grid-template-columns: 52px 1fr 36px; align-items: center; gap: 6px; font: 700 13px/1 Montserrat, sans-serif; color: #009926; margin: 0 0 8px; }
+  #adv-root .cr-inline .cr__row { grid-template-columns: 70px 1fr 36px; }
+  #adv-root .cr__bar { height: 16px; border: 1px solid #ccc; border-radius: 2px; background: #f3f3f3; overflow: hidden; }
+  #adv-root .cr__bar b { display: block; height: 100%; background: linear-gradient(#f7d27a, #f0a500); }
+  #adv-root .cr .cr__feat { font: 700 15px/1 Montserrat, sans-serif; color: #333; margin: 16px 0 8px; }
+  #adv-root .cr__f { display: flex; justify-content: space-between; gap: 6px; align-items: center; font: 400 14px/1.9 Montserrat, sans-serif; color: #000; }
+  #adv-root .cr__f > span:last-child { white-space: nowrap; flex: none; }
+  #adv-root .cr__f .stars { font-size: 11px; letter-spacing: 0; margin-right: 3px; }
+
+  /* disclaimer */
+  #adv-root .disc { margin-top: 28px; font: 400 14px/1.5 "Open Sans", sans-serif; color: #a1a7b2; }
+  #adv-root .article .disc p { margin: 0 0 14px; }
+
+  /* sticky CTA */
+  #adv-root .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; background: var(--page); padding: 10px 16px 12px; text-align: center; transform: translateY(100%); opacity: 0; visibility: hidden; transition: transform .3s ease-in-out, opacity .3s ease-in-out; }
+  #adv-root .sticky.is-ready { visibility: visible; }
+  #adv-root .sticky.is-on { transform: translateY(0); opacity: 1; }
+  #adv-root .sticky a { display: inline-block; background: var(--green); color: #f6f9fe; text-decoration: none; font: 700 24px/30px Montserrat, sans-serif; letter-spacing: .25px; padding: 15px 40px; border-radius: 4px; }
+  #adv-root .sticky a:hover { background: var(--green-hover); }
+  @media (max-width: 860px) { #adv-root .sticky a { display: block; font-size: 20px; padding: 10px 20px; } }
+</style>

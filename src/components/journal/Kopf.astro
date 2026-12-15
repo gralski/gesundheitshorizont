@@ -1,0 +1,29 @@
+---
+// Headline block: H1, sub-headline, star rating, hero image pair (slot) and byline.
+// In `sub`, wrap words in <span class="y">…</span> for the yellow marker or
+// <span class="r">…</span> for red text.
+interface Props {
+  headline: string;
+  /** HTML allowed. */
+  sub: string;
+  /** e.g. "12.480+ Bewertungen". Empty string hides the stars. */
+  ratingText?: string;
+  author: string;
+  /** Shown as written, e.g. "11. Dezember 2026". Use "today" for the current date. */
+  date: string;
+}
+const { headline, sub, ratingText = '', author, date } = Astro.props;
+const isToday = date === 'today';
+const shownDate = isToday
+  ? new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })
+  : date;
+---
+
+<h1>{headline}</h1>
+<p class="sub" set:html={sub} />
+{ratingText && <div class="rating"><span class="stars">★★★★★</span> {ratingText}</div>}
+<slot />
+<div class="byline">
+  <span>Geschrieben von <b>{author}</b><span class="tick">✓</span></span>
+  <span data-date={isToday ? 'today' : undefined}>{shownDate}</span>
+</div>

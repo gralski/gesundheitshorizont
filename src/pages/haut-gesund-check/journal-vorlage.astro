@@ -1,0 +1,142 @@
+---
+// VORLAGE: Journal-Advertorial
+// So benutzt du sie:
+// 1. Datei kopieren und umbenennen (der Dateiname wird die URL).
+// 2. Oben die Einstellungen anpassen (Titel, Link, Seitenleiste, Bewertungen, Kommentare).
+// 3. Unten zwischen ARTIKEL START und ARTIKEL ENDE deinen Text einfügen:
+//    <p>Absatz</p>   <h2>Zwischenüberschrift</h2>   <strong>fett</strong>   <em>kursiv</em>
+//    <span class="y">gelb markiert</span>   <span class="r">rot</span>
+//    <Bild src="/images/…" label="…" />     <BildPaar left={{ src: … }} right={{ src: … }} />
+//    <Cta href={ctaUrl} text="…" />         <Bewertung …>Text</Bewertung>
+// 4. Bilder nach public/images/ legen und mit "/images/dateiname.webp" einbinden.
+//    Ohne src zeigt <Bild> einen grauen Platzhalter.
+// Bewertungen und Kommentare: nur echte, freigegebene Kundenstimmen verwenden.
+import JournalLayout from '../../layouts/JournalLayout.astro';
+import type { JournalComment, JournalRating } from '../../layouts/JournalLayout.astro';
+import Kopf from '../../components/journal/Kopf.astro';
+import Bild from '../../components/journal/Bild.astro';
+import BildPaar from '../../components/journal/BildPaar.astro';
+import Cta from '../../components/journal/Cta.astro';
+import Bewertung from '../../components/journal/Bewertung.astro';
+import Angebot from '../../components/journal/Angebot.astro';
+
+// ---------- EINSTELLUNGEN ----------
+const title = '[Deine Headline: z. B. Mit 58 hatte ich mich damit abgefunden …]';
+const description = '[Kurze Beschreibung für Google und Social-Media-Vorschau]';
+const ctaUrl = '/haut-gesund-check/derma-renew';
+
+const rating: JournalRating = {
+  value: '4,8',
+  count: '[Anzahl]',
+  distribution: [84, 13, 3, 0, 0],
+  features: [
+    { label: 'Wirkung', value: '4,8' },
+    { label: 'Anwendung', value: '5,0' },
+    { label: 'Preis-Leistung', value: '4,9' },
+    { label: 'Qualität', value: '4,9' },
+  ],
+};
+
+const comments: JournalComment[] = [
+  { name: 'Vorname Nachname', text: '[Kommentartext]', time: '39 Min.', likes: 4 },
+  { name: 'Vorname Nachname', text: '[Antwort auf den Kommentar darüber]', time: '17 Min.', likes: 9, reply: true },
+  { name: 'Vorname Nachname', text: '[Kommentartext]', time: '1 Std.', likes: 14 },
+  { name: 'Vorname Nachname', text: '[Kommentar mit Foto]', time: '2 Std.', likes: 6 },
+];
+
+const disclaimer = [
+  'HINWEIS: Die Inhalte dieser Seite dienen ausschließlich der allgemeinen Information und ersetzen keine ärztliche Beratung, Diagnose oder Behandlung.',
+  'Bei gesundheitlichen Beschwerden wenden Sie sich bitte an Ihre Ärztin oder Ihren Arzt. Individuelle Ergebnisse können abweichen.',
+];
+// ---------- ENDE EINSTELLUNGEN ----------
+---
+
+<JournalLayout
+  title={title}
+  description={description}
+  masthead="Gesundheits Journal"
+  trending="🇩🇪 Beliebt in Deutschland"
+  breadcrumb="Startseite > Gesundheit > [Thema]"
+  ctaUrl={ctaUrl}
+  stickyCta="JETZT VERFÜGBARKEIT PRÜFEN"
+  sidebar={{
+    headline: '[Kurzes Nutzenversprechen in einem Satz]',
+    image: undefined,
+    imageAlt: 'Produktbild',
+    cta: 'Jetzt 50 % sparen',
+  }}
+  rating={rating}
+  comments={comments}
+  disclaimer={disclaimer}
+>
+  <Kopf
+    headline={title}
+    sub='<span class="y">[Gelb markierter Einstieg]</span>, und dann <span class="r">„ein rot hervorgehobenes Zitat“</span> – [Rest der Unterzeile].'
+    ratingText="[Anzahl]+ Bewertungen"
+    author="[Autorname]"
+    date="today"
+  >
+    <BildPaar left={{ label: 'Hero-Bild links (3:4)' }} right={{ label: 'Hero-Bild rechts (3:4)' }} />
+  </Kopf>
+
+  <!-- ===================== ARTIKEL START ===================== -->
+
+  <p>[Erster Absatz. Kurze Sätze, viele Absätze – das ist der Stil dieser Seite.]</p>
+  <p>[Zweiter Absatz.]</p>
+  <p>[Dritter Absatz.]</p>
+
+  <h2>[Zwischenüberschrift 1]</h2>
+  <Bild label="Bild 1 (3:2)" />
+  <p>[Text …]</p>
+  <p><strong>[Fett gedruckter Punkt]:</strong> [Erklärung …]</p>
+  <p><strong>[Fett gedruckter Punkt]:</strong> [Erklärung …]</p>
+
+  <h2>[Zwischenüberschrift 2]</h2>
+  <Bild label="Bild 2 (3:2)" />
+  <p>[Text …]</p>
+  <p><em>„[Zitat einer Person]“</em></p>
+
+  <h2>[Zwischenüberschrift 3 – die Entdeckung]</h2>
+  <BildPaar left={{ label: 'Bild links' }} right={{ label: 'Bild rechts' }} />
+  <!-- Ab diesem Absatz erscheint der Sticky-Button unten am Bildschirm. -->
+  <p id="sticky-trigger">[Hier wird das Produkt zum ersten Mal genannt.]</p>
+  <p>[Text …]</p>
+
+  <Bewertung name="Vorname Nachname" title="[Überschrift der Bewertung]" date="[TT. Monat JJJJ]">
+    [Bewertungstext]
+  </Bewertung>
+  <Bewertung name="Vorname Nachname" title="[Überschrift der Bewertung]" date="[TT. Monat JJJJ]">
+    [Bewertungstext]
+  </Bewertung>
+
+  <h2>[Zwischenüberschrift 4 – Ergebnis]</h2>
+  <Bild label="Bild 3 (3:2)" />
+  <p>[Text …]</p>
+
+  <Cta href={ctaUrl} text="Jetzt 50 % Rabatt sichern!" />
+
+  <h2>[Über das Produkt]</h2>
+  <Bild label="Produktbild (3:2)" />
+  <p>[Text …]</p>
+  <p><strong>[Preisanker, z. B. „Heute nur 34,90 € statt 69,80 €.“]</strong></p>
+
+  <h2>[Garantie]</h2>
+  <p>[Text …]</p>
+
+  <Cta href={ctaUrl} text="Jetzt 50 % Rabatt sichern!" />
+
+  <h2>So geht es jetzt weiter</h2>
+  <p><strong>1. Tippen Sie auf den Button unten</strong> [„Verfügbarkeit prüfen →“]</p>
+  <p><strong>2. Wählen Sie Ihr Paket</strong> [Hinweis]</p>
+  <p><strong>3. Geben Sie Ihre Lieferadresse ein</strong> [Hinweis]</p>
+
+  <Cta href={ctaUrl} text="Jetzt Verfügbarkeit prüfen →" />
+
+  <Angebot href={ctaUrl} cta="JETZT 50 % SPAREN!">
+    <p><span class="upd">UPDATE:</span> Stand <span data-date="today"></span> – [Angebotstext].</p>
+    <p>[Zweiter Satz, z. B. <strong>50 % RABATT + KOSTENLOSER VERSAND.</strong>]</p>
+    <p><span class="upd">HINWEIS:</span> [Zusatzhinweis].</p>
+  </Angebot>
+
+  <!-- ===================== ARTIKEL ENDE ===================== -->
+</JournalLayout>

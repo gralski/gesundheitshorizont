@@ -1,0 +1,22 @@
+---
+// One full-width article image. Without src a grey placeholder with the label is shown,
+// so the layout can be checked before the images exist.
+interface Props {
+  src?: string;
+  alt?: string;
+  /** Placeholder text and fallback alt. */
+  label?: string;
+  caption?: string;
+  /** Placeholder shape: wide (3:2), square or portrait (3:4). */
+  shape?: 'wide' | 'square' | 'portrait';
+}
+const { src, alt, label = 'Bild', caption, shape = 'wide' } = Astro.props;
+const shapeClass = { wide: 'ph--wide', square: 'ph--sq', portrait: 'ph--34' }[shape];
+---
+
+{src ? (
+  <img class="slot" src={src} alt={alt ?? label} loading="lazy" />
+) : (
+  <div class:list={['ph', shapeClass]}>{label}</div>
+)}
+{caption && <p class="caption">{caption}</p>}
